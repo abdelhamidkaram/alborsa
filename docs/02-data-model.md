@@ -1,6 +1,6 @@
 # نموذج بيانات منصة البورصة
 
-> الحالة: نُفذ جدول العلاقات `{$wpdb->prefix}alb_relationships` عبر Migration الإصدار 2 وجدول أحدث الأسعار `{$wpdb->prefix}alb_market_quotes` عبر الإصدار 4، وسُجلت أنواع المحتوى `alb_analysis` و`alb_guide` و`alb_asset` والتصنيفات الأساسية المرتبطة بها. باقي الجداول وأنواع المحتوى والتصنيفات تظل عقوداً مقترحة قبل التنفيذ.
+> الحالة: نُفذ جدول العلاقات `{$wpdb->prefix}alb_relationships` عبر Migration الإصدار 2 وجدول أحدث الأسعار `{$wpdb->prefix}alb_market_quotes` عبر الإصدار 4 وجدول وارد رسائل التواصل `{$wpdb->prefix}alb_contact_messages` عبر الإصدار 6، وسُجلت أنواع المحتوى `alb_analysis` و`alb_guide` و`alb_asset` و`alb_broker` و`alb_country` والتصنيفات الأساسية المرتبطة بها. باقي الجداول وأنواع المحتوى والتصنيفات تظل عقوداً مقترحة قبل التنفيذ.
 
 ## 1. قاعدة الاختيار
 
@@ -34,7 +34,8 @@
 - `alb_last_reviewed_at` — تاريخ `YYYY-MM-DD` صحيح؛ مستقل لكل ترجمة.
 - `alb_editorial_disclosure` — نص إفصاح تحريري؛ مستقل لكل ترجمة.
 - `alb_investor_note` — نص اختياري متعدد الأسطر للأخبار العادية (`post`) فقط، مستقل لكل ترجمة. يُحرر في صندوق «ماذا يعني هذا للمستثمر؟» المستقل، ويعرضه القالب أسفل المتن. الحقل غير مسجل في REST القياسي.
-- `alb_static_page_layout` — قيمة منطقية لنوع `page`، مستقلة لكل ترجمة، يختار بها المحرر إدراج الصفحة المنشورة في قائمة الصفحات الثابتة واستخدام عرضها ذي الأعمدة الثلاثة. الحقل متاح في REST القياسي مع تفويض `edit_post`، ولا يحتوي HTML أو ترتيباً خاصاً؛ ترتيب القائمة يعتمد `menu_order` ثم العنوان.
+- `alb_static_page_layout` — قيمة منطقية لنوع `page`، مستقلة لكل ترجمة، يختار بها المحرر إدراج الصفحة المنشورة في قائمة الصفحات الثابتة واستخدام عرضها ذي الأعمدة الثلاثة. الحقل متاح في REST القياسي مع تفويض `edit_post`، ولا يحتوي HTML أو ترتيباً خاصاً؛ ترتيب الصفحات داخل كل قسم يعتمد `menu_order` ثم العنوان.
+- `alb_static_page_section` — مفتاح قسم الصفحة الثابتة لنوع `page`، مستقل لكل ترجمة، ومقيد بالقيم المعتمدة `about` (عن البورصة)، `policies` (سياساتنا)، و`disclosures` (الإفصاحات) بقيمة افتراضية `about`. متاح في REST القياسي مع تفويض `edit_post`، ويُحذف تلقائياً عند إلغاء تفعيل `alb_static_page_layout` من المحرر.
 - `_alb_rss_item_hash` — بصمة SHA-256 محمية لمنع تكرار استيراد العنصر، وغير ظاهرة في REST.
 
 لا ينشئ RSS جدولاً جديداً ولا يحفظ Feed خاماً. سجل التدقيق محفوظ في Option غير محمل آلياً باسم `alborsa_platform_audit_log` وبحد 200 حدث؛ يحفظ الفعل ونوع الكائن ومعرفه ومعرف الفاعل ووقت UTC، ولا يحفظ قيم الحقول.
@@ -256,7 +257,7 @@ Comment meta المنفذة بأسماء محمية ذات بادئة لتجنب
 
 ### `{$wpdb->prefix}alb_relationships` (مثال لموقع مفرد: `wp_alb_relationships`)
 
-نُفذت الـMigration الخاصة بإنشاء هذا الجدول ضمن إصدار Schema رقم `2` عبر `dbDelta`، كما نُفذ `RelationshipRepository` للإدخال والحذف والقراءة الدقيقة. يسجل وقت `created_at` عبر `current_time( 'mysql', true )`، ويتحقق من المعرفات الموجبة والمفاتيح الشبيهة بمفاتيح WordPress من دون اقتطاع. تضيف `ContentAssetRelationshipService` تحقق أدوار الكائنات الفعلية وتسمح حالياً بعلاقتي `mentions` و`analyzes` من الخبر/التحليل/الدليل إلى الأصل. لا توجد Admin UI أو REST write API أو Cache بعد. نُفذ أيضاً جدول `{$wpdb->prefix}alb_market_quotes` وRepository الخاص به في Schema رقم `4`. أما جدولا الأفلييت (`wp_alb_affiliate_links`, `wp_alb_affiliate_clicks`) فيبقيان عقدين مخططين لم ينفذا بعد.
+نُفذت الـMigration الخاصة بإنشاء هذا الجدول ضمن إصدار Schema رقم `2` عبر `dbDelta`، كما نُفذ `RelationshipRepository` للإدخال والحذف والقراءة الدقيقة. يسجل وقت `created_at` عبر `current_time( 'mysql', true )`، ويتحقق من المعرفات الموجبة والمفاتيح الشبيهة بمفاتيح WordPress من دون اقتطاع. تضيف `ContentAssetRelationshipService` تحقق أدوار الكائنات الفعلية وتسمح حالياً بعلاقتي `mentions` و`analyzes` من الخبر/التحليل/الدليل إلى الأصل. لا توجد Admin UI أو REST write API أو Cache بعد. نُفذ أيضاً جدول `{$wpdb->prefix}alb_market_quotes` وRepository الخاص به في Schema رقم `4`، وجدول وارد رسائل تواصل معنا `{$wpdb->prefix}alb_contact_messages` في Schema رقم `6` (`ContactMessageRepository`، بدون حفظ IP خام بل `ip_hash` مملّح، ومع دعم التصدير والحذف في أدوات خصوصية WordPress). أما جدولا الأفلييت (`wp_alb_affiliate_links`, `wp_alb_affiliate_clicks`) فيبقيان عقدين مخططين لم ينفذا بعد.
 
 
 ## 9. جداول مؤجلة

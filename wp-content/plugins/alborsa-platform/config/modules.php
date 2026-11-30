@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 use Alborsa\Platform\Foundation\FoundationModule;
 use Alborsa\Platform\Modules\Assets\AssetsModule;
 use Alborsa\Platform\Modules\Brokers\BrokersModule;
+use Alborsa\Platform\Modules\Contact\ContactModule;
+use Alborsa\Platform\Modules\Countries\CountriesModule;
 use Alborsa\Platform\Modules\Editorial\EditorialModule;
 use Alborsa\Platform\Modules\FinancialTools\FinancialToolsModule;
 use Alborsa\Platform\Modules\MarketData\MarketDataModule;
@@ -23,6 +25,8 @@ return array(
 	new AssetsModule(),
 	new MarketDataModule(),
 	new BrokersModule(),
+	new CountriesModule(),
+	new ContactModule(),
 	new FinancialToolsModule(),
 	new SeoIntegrationModule(),
 );

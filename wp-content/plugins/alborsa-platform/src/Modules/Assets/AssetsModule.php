@@ -47,7 +47,9 @@ final class AssetsModule implements Module {
 	public function initialize(): void {
 		$this->register_post_type();
 		$this->register_taxonomies();
-		( new AssetMeta() )->register();
+		$meta = new AssetMeta();
+		$meta->register();
+		( new AssetAdminMetaBox( $meta ) )->register();
 		$this->register_rewrite_rules();
 		$this->register_cli();
 	}

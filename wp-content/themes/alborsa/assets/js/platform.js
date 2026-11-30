@@ -152,13 +152,63 @@
 		return (negative ? '-' : '') + integer + (fraction ? '.' + fraction : '');
 	}
 
+	function renderAbsoluteChange(container, quoteSnapshot) {
+		const absoluteChange = queryRole(container, 'absolute-change');
+
+		if (!absoluteChange) {
+			return;
+		}
+
+		const numericChange = Number(quoteSnapshot.absolute_change);
+		const hasChange = null !== quoteSnapshot.absolute_change &&
+			'undefined' !== typeof quoteSnapshot.absolute_change &&
+			Number.isFinite(numericChange);
+
+		absoluteChange.classList.remove('quote-value--up', 'quote-value--down');
+		absoluteChange.textContent = hasChange
+			? (numericChange > 0 ? '+' : '') + formatDecimal(quoteSnapshot.absolute_change, 2)
+			: '—';
+
+		if (numericChange > 0) {
+			absoluteChange.classList.add('quote-value--up');
+		} else if (numericChange < 0) {
+			absoluteChange.classList.add('quote-value--down');
+		}
+	}
+
+	function renderQuoteMetric(container, role, metricValue, fractionDigits) {
+		const target = queryRole(container, role);
+
+		if (!target) {
+			return;
+		}
+
+		target.textContent = null === metricValue || '' === metricValue || 'undefined' === typeof metricValue
+			? '—'
+			: formatDecimal(metricValue, fractionDigits);
+	}
+
+	function renderQuoteMetrics(container, quoteSnapshot) {
+		[
+			['previous-close', quoteSnapshot.previous_close, 2],
+			['high', quoteSnapshot.high, 2],
+			['low', quoteSnapshot.low, 2],
+			['open', quoteSnapshot.open, 2],
+			['volume', quoteSnapshot.volume, 0],
+		].forEach(([role, metricValue, fractionDigits]) => {
+			renderQuoteMetric(container, role, metricValue, fractionDigits);
+		});
+	}
+
 	function renderQuote(container, quote) {
 		const price = queryRole(container, 'price');
 		const change = queryRole(container, 'change');
 		const status = queryRole(container, 'status');
 		const source = queryRole(container, 'source');
 		const asOf = queryRole(container, 'as-of');
-		const currency = quote.currency ? ' ' + quote.currency : '';
+		const currency = quote.currency && !container.hasAttribute('data-quote-hide-currency')
+			? ' ' + quote.currency
+			: '';
 
 		container.dataset.quoteState = quote.status || 'unavailable';
 		container.setAttribute('aria-busy', 'false');
@@ -188,6 +238,9 @@
 				change.classList.add('quote-value--down');
 			}
 		}
+
+		renderAbsoluteChange(container, quote);
+		renderQuoteMetrics(container, quote);
 
 		if (status) {
 			status.textContent = quoteStatus(quote);

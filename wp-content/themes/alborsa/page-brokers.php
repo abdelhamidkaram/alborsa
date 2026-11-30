@@ -11,6 +11,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( have_posts() ) {
+	$current_page = get_queried_object();
+
+	if ( $current_page instanceof WP_Post && str_contains( (string) $current_page->post_content, 'alb-bp-page' ) ) {
+		get_header();
+		while ( have_posts() ) :
+			the_post();
+			?>
+			<article <?php post_class( 'standard-page standard-page--brokers-pattern' ); ?>>
+				<div class="site-container standard-page__content entry-content">
+					<?php the_content(); ?>
+				</div>
+			</article>
+			<?php
+		endwhile;
+		get_footer();
+		return;
+	}
+}
+
 $broker_query = new WP_Query(
 	array(
 		'post_type'              => 'alb_broker',

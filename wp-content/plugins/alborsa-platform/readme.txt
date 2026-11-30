@@ -34,9 +34,11 @@ or the separate Alborsa theme.
 
 == Installation ==
 
-Build the production artifact with Composer dependencies included:
+The plugin has no runtime Composer dependencies and includes a built-in PSR-4
+fallback autoloader when `vendor/autoload.php` is absent. For production
+artifacts, generating an authoritative Composer classmap is still recommended:
 
-1. Run `composer install --no-dev --classmap-authoritative` in the plugin directory.
+1. Optional for production builds: run `composer install --no-dev --classmap-authoritative` in the plugin directory.
 2. Activate Alborsa Platform from WordPress.
 3. Review Tools > Site Health or run `wp alborsa health`.
 4. Save permalink settings once if the environment does not run the activation hook normally.

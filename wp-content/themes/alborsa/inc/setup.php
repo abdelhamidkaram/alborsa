@@ -53,7 +53,7 @@ function setup(): void {
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'customize-selective-refresh-widgets' );
-	add_editor_style( array( 'assets/css/tokens.css', 'assets/css/editor.css' ) );
+	add_editor_style( array( 'assets/css/tokens.css', 'assets/css/editor.css', 'assets/css/brokers-pattern.css' ) );
 	add_theme_support(
 		'html5',
 		array(

@@ -37,6 +37,9 @@ final class BrokerPresenter {
 			'url'              => esc_url_raw( get_permalink( $broker ) ),
 			'legal_name'       => $this->text_meta( $broker, BrokerMeta::LEGAL_NAME ),
 			'official_website' => esc_url_raw( $this->text_meta( $broker, BrokerMeta::OFFICIAL_WEBSITE ) ),
+			'cta_url'          => esc_url_raw( $this->text_meta( $broker, BrokerMeta::CTA_URL ) ),
+			'featured_badge'   => $this->text_meta( $broker, BrokerMeta::FEATURED_BADGE ),
+			'highlight_tags'   => $this->list_meta( $broker, BrokerMeta::HIGHLIGHT_TAGS ),
 			'broker_types'     => $broker_types,
 			'jurisdictions'    => $jurisdictions,
 			'services'         => $this->list_meta( $broker, BrokerMeta::SERVICES ),
@@ -44,7 +47,7 @@ final class BrokerPresenter {
 			'arabic_support'   => (bool) get_post_meta( $broker->ID, BrokerMeta::ARABIC_SUPPORT, true ),
 			'minimum_deposit'  => $this->text_meta( $broker, BrokerMeta::MINIMUM_DEPOSIT ),
 			'deposit_currency' => $this->text_meta( $broker, BrokerMeta::DEPOSIT_CURRENCY ),
-			'editorial_rating' => $this->pending_editorial_rating(),
+			'editorial_rating' => $this->editorial_rating( $broker ),
 			'affiliate_offer'  => array( 'available' => false ),
 		);
 	}
@@ -144,8 +147,18 @@ final class BrokerPresenter {
 		);
 	}
 
-	/** @return array{status: string, score: null, methodology: null} */
-	private function pending_editorial_rating(): array {
+	/** @return array{status: string, score: ?string, methodology: ?string} */
+	private function editorial_rating( \WP_Post $broker ): array {
+		$score = $this->meta->sanitize_score( get_post_meta( $broker->ID, BrokerMeta::EDITORIAL_SCORE, true ) );
+
+		if ( '' !== $score ) {
+			return array(
+				'status'      => 'published',
+				'score'       => $score,
+				'methodology' => 'alborsa_5_criteria',
+			);
+		}
+
 		return array(
 			'status'      => 'methodology_pending',
 			'score'       => null,

@@ -21,6 +21,23 @@ final class StaticPageAdminMetaBox {
 	public function register(): void {
 		add_action( 'add_meta_boxes_page', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post_page', array( $this, 'save' ), 10, 2 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_style' ) );
+	}
+
+	public function enqueue_admin_style( string $hook_suffix ): void {
+		if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if ( ! $screen instanceof \WP_Screen || 'page' !== $screen->post_type ) {
+			return;
+		}
+
+		wp_add_inline_style(
+			'common',
+			'.alborsa-static-page-control:not(:has(#' . StaticPageMeta::ENABLED . ':checked)) .alborsa-static-page-control__section { display: none; }'
+		);
 	}
 
 	public function add_meta_box(): void {
@@ -35,23 +52,47 @@ final class StaticPageAdminMetaBox {
 	}
 
 	public function render( \WP_Post $post ): void {
+		$is_enabled      = $this->meta->is_enabled( $post->ID );
+		$current_section = $this->meta->section( $post->ID );
+
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME );
 		?>
-		<p>
-			<label for="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>">
-				<input
-					type="checkbox"
-					id="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>"
-					name="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>"
-					value="1"
-					<?php checked( $this->meta->is_enabled( $post->ID ) ); ?>
+		<div class="alborsa-static-page-control">
+			<p>
+				<label for="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>">
+					<input
+						type="checkbox"
+						id="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>"
+						name="<?php echo esc_attr( StaticPageMeta::ENABLED ); ?>"
+						value="1"
+						<?php checked( $is_enabled ); ?>
+					>
+					<?php esc_html_e( 'اعرض هذه الصفحة ضمن الصفحات الثابتة', 'alborsa-platform' ); ?>
+				</label>
+			</p>
+			<p class="alborsa-static-page-control__section">
+				<label for="<?php echo esc_attr( StaticPageMeta::SECTION ); ?>">
+					<strong><?php esc_html_e( 'القسم في قائمة الصفحات الثابتة', 'alborsa-platform' ); ?></strong>
+				</label>
+				<select
+					class="widefat"
+					id="<?php echo esc_attr( StaticPageMeta::SECTION ); ?>"
+					name="<?php echo esc_attr( StaticPageMeta::SECTION ); ?>"
 				>
-				<?php esc_html_e( 'اعرض هذه الصفحة ضمن الصفحات الثابتة', 'alborsa-platform' ); ?>
-			</label>
-		</p>
-		<p class="description">
-			<?php esc_html_e( 'يضيف قائمة الصفحات الثابتة وفهرسًا تلقائيًا من عناوين H2.', 'alborsa-platform' ); ?>
-		</p>
+					<?php foreach ( StaticPageMeta::sections() as $section_key => $section_label ) : ?>
+						<option
+							value="<?php echo esc_attr( $section_key ); ?>"
+							<?php selected( $current_section, $section_key ); ?>
+						>
+							<?php echo esc_html( $section_label ); ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			<p class="description">
+				<?php esc_html_e( 'يضيف قائمة الصفحات الثابتة مقسّمة حسب القسم وفهرسًا تلقائيًا من عناوين H2.', 'alborsa-platform' ); ?>
+			</p>
+		</div>
 		<?php
 	}
 
@@ -67,10 +108,12 @@ final class StaticPageAdminMetaBox {
 
 		if ( $this->submitted_enabled() ) {
 			update_post_meta( $post_id, StaticPageMeta::ENABLED, true );
+			update_post_meta( $post_id, StaticPageMeta::SECTION, $this->submitted_section() );
 			return;
 		}
 
 		delete_post_meta( $post_id, StaticPageMeta::ENABLED );
+		delete_post_meta( $post_id, StaticPageMeta::SECTION );
 	}
 
 	private function submitted_nonce(): string {
@@ -93,5 +136,17 @@ final class StaticPageAdminMetaBox {
 		$submitted_value = sanitize_text_field( wp_unslash( $_POST[ StaticPageMeta::ENABLED ] ) );
 
 		return $this->meta->sanitize_boolean( $submitted_value );
+	}
+
+	private function submitted_section(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The save callback verifies the nonce before calling this method.
+		if ( ! isset( $_POST[ StaticPageMeta::SECTION ] ) || ! is_string( $_POST[ StaticPageMeta::SECTION ] ) ) {
+			return StaticPageMeta::DEFAULT_SECTION;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The save callback verifies the nonce before calling this method.
+		$submitted_value = sanitize_text_field( wp_unslash( $_POST[ StaticPageMeta::SECTION ] ) );
+
+		return $this->meta->sanitize_section( $submitted_value );
 	}
 }

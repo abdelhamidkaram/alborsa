@@ -20,14 +20,17 @@ while ( have_posts() ) :
 		get_template_part( 'template-parts/content/static-page' );
 		continue;
 	}
+	$has_brokers_pattern = str_contains( (string) get_post_field( 'post_content', get_the_ID() ), 'alb-bp-hero' );
 	?>
-	<article <?php post_class( 'standard-page' ); ?>>
-		<header class="section-hero">
-			<div class="site-container section-hero__inner">
-				<p class="eyebrow"><?php esc_html_e( 'البورصة', 'alborsa' ); ?></p>
-				<h1><?php the_title(); ?></h1>
-			</div>
-		</header>
+	<article <?php post_class( $has_brokers_pattern ? 'standard-page standard-page--brokers-pattern' : 'standard-page' ); ?>>
+		<?php if ( ! $has_brokers_pattern ) : ?>
+			<header class="section-hero">
+				<div class="site-container section-hero__inner">
+					<p class="eyebrow"><?php esc_html_e( 'البورصة', 'alborsa' ); ?></p>
+					<h1><?php the_title(); ?></h1>
+				</div>
+			</header>
+		<?php endif; ?>
 		<div class="site-container standard-page__content entry-content">
 			<?php the_content(); ?>
 		</div>

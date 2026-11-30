@@ -24,6 +24,7 @@ final class RoleCapabilitiesTest extends UnitTestCase {
 
 		foreach ( RoleCapabilities::CONTENT_EDITOR_CAPABILITIES as $capability ) {
 			self::assertContains( $capability, $configuration['administrator'] );
+			self::assertStringEndsWith( '_alb_contents', $capability );
 		}
 	}
 

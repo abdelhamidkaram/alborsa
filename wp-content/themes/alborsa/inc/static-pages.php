@@ -13,8 +13,10 @@ if ( ! \defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const META_KEY  = 'alb_static_page_layout';
-const MAX_PAGES = 100;
+const META_KEY         = 'alb_static_page_layout';
+const SECTION_META_KEY = 'alb_static_page_section';
+const DEFAULT_SECTION  = 'about';
+const MAX_PAGES        = 100;
 
 /**
  * Register static page presentation hooks.
@@ -57,12 +59,55 @@ function is_static_page( int $post_id ): bool {
 }
 
 /**
+ * Ordered static-page sidebar sections and their display labels.
+ *
+ * @return array<string, string>
+ */
+function section_definitions(): array {
+	if ( class_exists( \Alborsa\Platform\Modules\Editorial\StaticPageMeta::class ) ) {
+		return \Alborsa\Platform\Modules\Editorial\StaticPageMeta::sections();
+	}
+
+	return array(
+		'about'       => __( 'عن البورصة', 'alborsa' ),
+		'policies'    => __( 'سياساتنا', 'alborsa' ),
+		'disclosures' => __( 'الإفصاحات', 'alborsa' ),
+	);
+}
+
+/**
+ * Resolve the normalized static-page sidebar section key for a page.
+ *
+ * @param int $post_id WordPress page ID.
+ */
+function static_page_section( int $post_id ): string {
+	$definitions = section_definitions();
+	$raw_section = $post_id > 0 ? get_post_meta( $post_id, SECTION_META_KEY, true ) : '';
+
+	if ( is_string( $raw_section ) ) {
+		$normalized = strtolower( trim( $raw_section ) );
+
+		if ( array_key_exists( $normalized, $definitions ) ) {
+			return $normalized;
+		}
+	}
+
+	return DEFAULT_SECTION;
+}
+
+/**
  * Build the bounded data required by the static page template.
  *
  * @return array{
  *   content: string,
  *   headings: list<array{id: string, label: string}>,
- *   pages: list<array{id: int, label: string, url: string}>
+ *   pages: list<array{id: int, label: string, url: string, section: string}>,
+ *   section_label: string,
+ *   sections: list<array{
+ *     key: string,
+ *     label: string,
+ *     pages: list<array{id: int, label: string, url: string, section: string}>
+ *   }>
  * }
  *
  * @param \WP_Post $post Current page object.
@@ -70,18 +115,24 @@ function is_static_page( int $post_id ): bool {
 function page_model( \WP_Post $post ): array {
 	$rendered_content = apply_filters( 'the_content', $post->post_content );
 	$content_model    = content_with_heading_anchors( is_string( $rendered_content ) ? $rendered_content : '' );
+	$pages            = published_static_pages();
+	$definitions      = section_definitions();
+	$section_key      = static_page_section( $post->ID );
+	$section_label    = $definitions[ $section_key ] ?? $definitions[ DEFAULT_SECTION ];
 
 	return array(
-		'content'  => $content_model['content'],
-		'headings' => $content_model['headings'],
-		'pages'    => published_static_pages(),
+		'content'       => $content_model['content'],
+		'headings'      => $content_model['headings'],
+		'pages'         => $pages,
+		'section_label' => $section_label,
+		'sections'      => grouped_static_pages( $pages ),
 	);
 }
 
 /**
  * Return selected, published pages in the current Polylang language.
  *
- * @return list<array{id: int, label: string, url: string}>
+ * @return list<array{id: int, label: string, url: string, section: string}>
  */
 function published_static_pages(): array {
 	$query = new \WP_Query( static_page_query_arguments() );
@@ -102,6 +153,47 @@ function published_static_pages(): array {
 }
 
 /**
+ * Group published static pages under the ordered sidebar sections.
+ *
+ * @param list<array{id: int, label: string, url: string, section: string}> $pages Published static page records.
+ *
+ * @return list<array{
+ *   key: string,
+ *   label: string,
+ *   pages: list<array{id: int, label: string, url: string, section: string}>
+ * }>
+ */
+function grouped_static_pages( array $pages ): array {
+	$definitions = section_definitions();
+	$buckets     = array();
+
+	foreach ( array_keys( $definitions ) as $section_key ) {
+		$buckets[ $section_key ] = array();
+	}
+
+	foreach ( $pages as $page_item ) {
+		$section_key               = array_key_exists( $page_item['section'], $buckets ) ? $page_item['section'] : DEFAULT_SECTION;
+		$buckets[ $section_key ][] = $page_item;
+	}
+
+	$sections = array();
+
+	foreach ( $definitions as $section_key => $section_label ) {
+		if ( array() === $buckets[ $section_key ] ) {
+			continue;
+		}
+
+		$sections[] = array(
+			'key'   => $section_key,
+			'label' => $section_label,
+			'pages' => $buckets[ $section_key ],
+		);
+	}
+
+	return $sections;
+}
+
+/**
  * Keep the navigation query bounded and compatible with Polylang filters.
  *
  * @return array<string, mixed>
@@ -118,7 +210,7 @@ function static_page_query_arguments(): array {
 		'no_found_rows'          => true,
 		'ignore_sticky_posts'    => true,
 		'suppress_filters'       => false,
-		'update_post_meta_cache' => false,
+		'update_post_meta_cache' => true,
 		'update_post_term_cache' => false,
 		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded navigation query for an explicitly selected page set.
 		'meta_query'             => array(
@@ -134,7 +226,7 @@ function static_page_query_arguments(): array {
 /**
  * Return a public navigation record only when WordPress resolves its URL.
  *
- * @return array{id: int, label: string, url: string}|null
+ * @return array{id: int, label: string, url: string, section: string}|null
  *
  * @param \WP_Post $page Published page object.
  */
@@ -143,9 +235,10 @@ function static_page_record( \WP_Post $page ): ?array {
 
 	return is_string( $url )
 		? array(
-			'id'    => $page->ID,
-			'label' => get_the_title( $page ),
-			'url'   => $url,
+			'id'      => $page->ID,
+			'label'   => get_the_title( $page ),
+			'url'     => $url,
+			'section' => static_page_section( $page->ID ),
 		)
 		: null;
 }

@@ -26,12 +26,14 @@
 		<custom-field action="translate">alb_editorial_disclosure</custom-field>
 		<custom-field action="translate">alb_investor_note</custom-field>
 		<custom-field action="translate">alb_static_page_layout</custom-field>
+		<custom-field action="translate">alb_static_page_section</custom-field>
 	</custom-fields>
 	<custom-types>
 		<custom-type translate="1">alb_analysis</custom-type>
 		<custom-type translate="1">alb_guide</custom-type>
 		<custom-type translate="1">alb_asset</custom-type>
 		<custom-type translate="1">alb_broker</custom-type>
+		<custom-type translate="1">alb_country</custom-type>
 	</custom-types>
 	<taxonomies>
 		<taxonomy translate="1">alb_topic</taxonomy>

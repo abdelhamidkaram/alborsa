@@ -120,6 +120,7 @@ wp alborsa editorial import-rss https://example.com/feed --source="Example News"
 - [القرارات المفتوحة](docs/04-open-decisions.md)
 - [إضافات WordPress الموجودة ونقاط التكامل](docs/05-existing-wordpress-stack.md)
 - [سجل تقدم التنفيذ](docs/06-implementation-progress.md)
+- [دليل تشغيل دورة الأسواق والأخبار (للمدير وصاحب الموقع)](docs/07-markets-and-news-workflow.md)
 
 ## إضافات WordPress الموجودة
 

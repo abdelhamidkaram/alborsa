@@ -4,3 +4,9 @@ wp-content/plugins/alborsa-platform/.phpstan-cache/
 wp-content/plugins/alborsa-platform/coverage/
 dist/
 .DS_Store
+.wp-env.json
+.DS_Store
+wp-content/.DS_Store
+wp-content/plugins/.DS_Store
+wp-content/plugins/alborsa-platform/.DS_Store
+wp-content/themes/alborsa.zip

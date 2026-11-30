@@ -30,3 +30,153 @@
 .editor-styles-wrapper a {
 	color: var(--color-accent);
 }
+
+/* Static page block patterns inside the WordPress editor */
+
+.editor-styles-wrapper .alb-sp-summary {
+	padding: var(--space-6);
+	border: 1px solid var(--color-rule);
+	border-inline-start: 3px solid var(--color-accent);
+	border-radius: var(--radius-modal);
+	background: var(--color-panel);
+}
+
+.editor-styles-wrapper .alb-sp-summary h2 {
+	margin: 0 0 var(--space-4);
+	padding-block-end: var(--space-3);
+	border-block-end: 1px solid var(--color-rule);
+	font-size: var(--font-size-card-title);
+}
+
+.editor-styles-wrapper .alb-sp-summary p {
+	margin: 0;
+}
+
+.editor-styles-wrapper .alb-sp-lead {
+	color: var(--color-text);
+	font-size: 1.0625rem;
+	line-height: 1.85;
+}
+
+.editor-styles-wrapper .alb-sp-grid {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.editor-styles-wrapper .alb-sp-grid--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .alb-sp-grid--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .alb-sp-grid > * {
+	margin: 0 !important;
+	min-width: 0;
+}
+
+.editor-styles-wrapper .alb-sp-card,
+.editor-styles-wrapper .alb-sp-link-card {
+	display: grid;
+	align-content: start;
+	gap: var(--space-2);
+	padding: var(--space-5);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-modal);
+	background: var(--color-panel);
+}
+
+.editor-styles-wrapper .alb-sp-card h3,
+.editor-styles-wrapper .alb-sp-card .alb-sp-card__title {
+	margin: 0;
+	font-size: var(--font-size-body);
+}
+
+.editor-styles-wrapper .alb-sp-card p,
+.editor-styles-wrapper .alb-sp-card .alb-sp-card__text {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-label);
+}
+
+.editor-styles-wrapper .alb-sp-callout {
+	padding: var(--space-5) var(--space-6);
+	border: 1px solid var(--color-rule);
+	border-inline-start: 3px solid var(--color-accent);
+	border-radius: var(--radius-modal);
+	background: var(--color-panel);
+}
+
+.editor-styles-wrapper .alb-sp-callout p {
+	margin: 0;
+	font-size: var(--font-size-label);
+}
+
+.editor-styles-wrapper .alb-sp-team-card {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-4);
+	padding: var(--space-5);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-modal);
+	background: var(--color-panel);
+}
+
+.editor-styles-wrapper .alb-sp-team-card__avatar {
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	margin: 0;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-pill);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1;
+}
+
+.editor-styles-wrapper .alb-sp-team-card__body {
+	display: grid;
+	gap: var(--space-1);
+	min-inline-size: 0;
+	margin: 0;
+}
+
+.editor-styles-wrapper .alb-sp-team-card__name {
+	margin: 0;
+	font-size: var(--font-size-body);
+}
+
+.editor-styles-wrapper .alb-sp-team-card__role {
+	margin: 0;
+	color: var(--color-accent);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.editor-styles-wrapper .alb-sp-team-card__bio {
+	margin: var(--space-1) 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-label);
+}
+
+.editor-styles-wrapper .alb-sp-link-card__title {
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.editor-styles-wrapper .alb-sp-link-card__title a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.editor-styles-wrapper .alb-sp-link-card__desc {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}

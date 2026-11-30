@@ -44,6 +44,12 @@ The following plugins were observed active in a user-provided WordPress admin sc
 
 Treat these versions as a dated screenshot inventory, not as direct server verification. Audit installed versions, editions, licenses, settings, and health before implementing compatibility-sensitive behavior.
 
+## Design source of truth (Project-wide rule)
+
+- **Figma (`N9rpP6mfjKUpBMlmOkGucT`) is the single source of truth** for visual design, layout structure, columns, filters, labels, copy, and user-facing capabilities across the entire project.
+- Never alter, omit, or rewrite Figma's layout, table columns, filter groups, badges, ratings, buttons, or copy to fit older plugin scaffold assumptions or earlier drafts.
+- When existing plugin fields, taxonomies, meta boxes, or presenters in `alborsa-platform` do not match the approved Figma design, update `alborsa-platform` and its tests/documentation to support the Figma contract cleanly while keeping business logic inside the plugin and presentation inside the theme.
+
 ## Architectural constraints
 
 - Use Polylang, not WPML, for multilingual integration.

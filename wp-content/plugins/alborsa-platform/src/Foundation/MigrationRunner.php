@@ -14,11 +14,12 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 final class MigrationRunner {
-	public const LATEST_VERSION      = 4;
-	public const VERSION_OPTION      = 'alborsa_platform_db_version';
-	public const LOCK_OPTION         = 'alborsa_platform_migration_lock';
-	public const RELATIONSHIPS_TABLE = 'alb_relationships';
-	public const MARKET_QUOTES_TABLE = 'alb_market_quotes';
+	public const LATEST_VERSION         = 6;
+	public const VERSION_OPTION         = 'alborsa_platform_db_version';
+	public const LOCK_OPTION            = 'alborsa_platform_migration_lock';
+	public const RELATIONSHIPS_TABLE    = 'alb_relationships';
+	public const MARKET_QUOTES_TABLE    = 'alb_market_quotes';
+	public const CONTACT_MESSAGES_TABLE = 'alb_contact_messages';
 
 	private const LOCK_TTL = 300;
 
@@ -132,6 +133,41 @@ final class MigrationRunner {
 			. "){$charset_collate_clause};";
 	}
 
+	/**
+	 * SQL statement for creating or updating the contact inbox messages table.
+	 *
+	 * @param string $table_name Full table name including prefix.
+	 * @param string $charset_collate Optional charset collate clause from wpdb.
+	 * @return string dbDelta-compatible CREATE TABLE statement.
+	 */
+	public static function contact_messages_table_schema( string $table_name, string $charset_collate = '' ): string {
+		$charset_collate_clause = '' !== $charset_collate ? ' ' . $charset_collate : '';
+
+		return "CREATE TABLE {$table_name} (\n"
+			. "  id bigint(20) unsigned NOT NULL auto_increment,\n"
+			. "  reference_code varchar(24) NOT NULL,\n"
+			. "  topic varchar(32) NOT NULL,\n"
+			. "  sender_name varchar(120) NOT NULL,\n"
+			. "  sender_email varchar(190) NOT NULL,\n"
+			. "  message longtext NOT NULL,\n"
+			. "  status varchar(24) NOT NULL default 'new',\n"
+			. "  admin_notes longtext NULL,\n"
+			. "  assigned_to bigint(20) unsigned NOT NULL default 0,\n"
+			. "  replied_at datetime NULL,\n"
+			. "  reply_due_at datetime NOT NULL,\n"
+			. "  language varchar(16) NOT NULL default 'ar',\n"
+			. "  source_url varchar(255) NOT NULL default '',\n"
+			. "  ip_hash char(64) NOT NULL default '',\n"
+			. "  created_at datetime NOT NULL,\n"
+			. "  updated_at datetime NOT NULL,\n"
+			. "  PRIMARY KEY  (id),\n"
+			. "  UNIQUE KEY uq_reference_code (reference_code),\n"
+			. "  KEY ix_status_created (status, created_at),\n"
+			. "  KEY ix_topic_status (topic, status),\n"
+			. "  KEY ix_sender_email (sender_email)\n"
+			. "){$charset_collate_clause};";
+	}
+
 	private function migrate_from( int $installed_version ): ?WP_Error {
 		for ( $version = $installed_version + 1; $version <= self::LATEST_VERSION; ++$version ) {
 			$migration_error = $this->migrate_to( $version );
@@ -152,7 +188,7 @@ final class MigrationRunner {
 	}
 
 	private function migrate_to( int $version ): ?WP_Error {
-		if ( in_array( $version, array( 1, 3 ), true ) && ! $this->role_capabilities->install() ) {
+		if ( in_array( $version, array( 1, 3, 5 ), true ) && ! $this->role_capabilities->install() ) {
 			return new WP_Error(
 				'alborsa_platform_role_missing',
 				__( 'Alborsa Platform could not initialize the required WordPress role capabilities.', 'alborsa-platform' )
@@ -167,6 +203,10 @@ final class MigrationRunner {
 			return $this->migrate_v4_market_quotes_table();
 		}
 
+		if ( 6 === $version ) {
+			return $this->migrate_v6_contact_messages_table();
+		}
+
 		return null;
 	}
 
@@ -176,6 +216,10 @@ final class MigrationRunner {
 
 	private function migrate_v4_market_quotes_table(): ?WP_Error {
 		return $this->migrate_table( self::MARKET_QUOTES_TABLE, array( self::class, 'market_quotes_table_schema' ) );
+	}
+
+	private function migrate_v6_contact_messages_table(): ?WP_Error {
+		return $this->migrate_table( self::CONTACT_MESSAGES_TABLE, array( self::class, 'contact_messages_table_schema' ) );
 	}
 
 	/**

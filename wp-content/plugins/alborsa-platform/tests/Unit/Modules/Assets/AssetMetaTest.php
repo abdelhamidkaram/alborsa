@@ -39,6 +39,15 @@ final class AssetMetaTest extends UnitTestCase {
 			AssetMeta::ISIN,
 			AssetMeta::OFFICIAL_WEBSITE,
 			AssetMeta::LISTING_STATUS,
+			AssetMeta::MARKET_GROUP,
+			AssetMeta::UNIT,
+			AssetMeta::VOLUME_LABEL,
+			AssetMeta::STAT4_LABEL,
+			AssetMeta::STAT4_VALUE,
+			AssetMeta::META3_LABEL,
+			AssetMeta::META3_VALUE,
+			AssetMeta::META4_LABEL,
+			AssetMeta::SPARK_SERIES,
 		);
 
 		self::assertSame(
@@ -79,6 +88,9 @@ final class AssetMetaTest extends UnitTestCase {
 		yield 'ISIN invalid format' => array( 'sanitize_isin', 'SA123', '' );
 		yield 'listing status normalization' => array( 'sanitize_listing_status', ' Temporarily Suspended ', 'temporarilysuspended' );
 		yield 'listing status length limit' => array( 'sanitize_listing_status', str_repeat( 'a', 33 ), '' );
+		yield 'market group valid' => array( 'sanitize_market_group', 'Tadawul', 'tadawul' );
+		yield 'market group invalid' => array( 'sanitize_market_group', 'unknown', '' );
+		yield 'spark series normalization' => array( 'sanitize_spark_series', ' 12.5, invalid, 13.25 , 14 ', '12.5,13.25,14' );
 	}
 
 	public function test_provider_mappings_are_normalized_and_invalid_records_are_dropped(): void {

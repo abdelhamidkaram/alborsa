@@ -1,0 +1,1410 @@
+/*
+ * Country Markets single & archive pages (Figma 193:2485 — 04-country-light).
+ * Uses theme design tokens for Light & Dark modes, RTL-first.
+ */
+
+.alb-ct-page {
+	padding-block-end: var(--space-12);
+	color: var(--color-text-body);
+}
+
+.alb-ct-top {
+	display: grid;
+	gap: var(--space-5);
+	padding-block: var(--space-4) var(--space-6);
+}
+
+/* Breadcrumbs */
+
+.alb-ct-breadcrumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-breadcrumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.alb-ct-breadcrumbs a:hover {
+	color: var(--color-accent);
+	text-decoration: underline;
+}
+
+.alb-ct-breadcrumbs strong {
+	color: var(--color-text);
+	font-weight: var(--font-weight-bold);
+}
+
+/* Shared Buttons & Badges */
+
+.alb-ct-code-mark {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 4rem;
+	block-size: 4rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	font-size: 1.5rem;
+	font-weight: var(--font-weight-black);
+	letter-spacing: 0.02em;
+	line-height: 1;
+}
+
+.alb-ct-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: var(--control-normal);
+	padding-inline: var(--space-6);
+	border: 1px solid transparent;
+	border-radius: var(--radius-field);
+	font-family: inherit;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	text-decoration: none;
+	white-space: nowrap;
+	transition: opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.alb-ct-btn--sm {
+	min-block-size: var(--control-small);
+	padding-inline: var(--space-4);
+}
+
+.alb-ct-btn--primary {
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+}
+
+.alb-ct-btn--primary:hover {
+	opacity: 0.9;
+}
+
+.alb-ct-btn--outline {
+	border-color: var(--color-rule);
+	background: var(--color-panel);
+	color: var(--color-text);
+}
+
+.alb-ct-btn--outline:hover {
+	border-color: var(--color-text-muted);
+}
+
+.alb-ct-btn--white {
+	background: var(--color-data-text);
+	color: var(--color-data-surface);
+}
+
+.alb-ct-btn--white:hover {
+	opacity: 0.9;
+}
+
+/* 1. Above-the-Fold Hero Card */
+
+.alb-ct-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 21.25rem;
+	align-items: stretch;
+	gap: var(--space-8);
+	padding: var(--space-8);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+}
+
+.alb-ct-hero__main {
+	display: grid;
+	gap: var(--space-4);
+	align-content: start;
+	min-width: 0;
+}
+
+.alb-ct-hero__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+}
+
+.alb-ct-hero__title {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.25;
+}
+
+.alb-ct-hero__summary {
+	max-width: 62ch;
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-body);
+	line-height: 1.7;
+}
+
+.alb-ct-hero__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.alb-ct-hero__tags li {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 1.75rem;
+	padding: 0.125rem var(--space-3);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-pill);
+	background: var(--color-page);
+	color: var(--color-text);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-semibold);
+}
+
+.alb-ct-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.alb-ct-hero__facts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: var(--space-2) 0 0;
+	padding-block-start: var(--space-4);
+	border-block-start: 1px solid var(--color-rule);
+}
+
+.alb-ct-hero__facts > div {
+	display: grid;
+	gap: 0.25rem;
+	padding-inline: var(--space-4);
+	border-inline-start: 1px solid var(--color-rule);
+}
+
+.alb-ct-hero__facts > div:first-child {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
+.alb-ct-hero__facts dt {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-hero__facts dd {
+	margin: 0;
+	color: var(--color-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1.4;
+}
+
+/* Dark Primary Index Card */
+
+.alb-ct-index-card {
+	display: grid;
+	align-content: start;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+}
+
+.alb-ct-index-card__name {
+	margin: 0;
+	color: var(--color-data-muted);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-index-card__price {
+	justify-self: start;
+	margin: 0;
+	color: var(--color-data-text);
+	font-size: clamp(2.125rem, 3vw, 2.75rem);
+	font-weight: var(--font-weight-black);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+.alb-ct-index-card__delta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-index-card__delta.is-up strong {
+	color: var(--color-data-up);
+}
+
+.alb-ct-index-card__delta.is-down strong {
+	color: var(--color-data-down);
+}
+
+.alb-ct-index-card__delta span {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-index-card__delay {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-2);
+	margin: var(--space-1) 0 0;
+	padding-block-start: var(--space-4);
+	border-block-start: 1px solid var(--color-data-rule);
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	line-height: 1.6;
+}
+
+.alb-ct-index-card__delay svg {
+	flex: none;
+	margin-block-start: 0.25rem;
+}
+
+.alb-ct-index-card__link {
+	justify-self: start;
+	margin-block-start: var(--space-1);
+	color: var(--color-accent);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 0.25rem;
+}
+
+.alb-ct-index-card__link:hover {
+	opacity: 0.85;
+}
+
+/* 2. Sticky In-Page Subnav */
+
+.alb-ct-subnav {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--z-sticky);
+	margin-block-end: var(--space-8);
+	border-block: 1px solid var(--color-rule);
+	background: var(--color-panel);
+}
+
+.alb-ct-subnav__inner {
+	display: flex;
+	align-items: center;
+	gap: var(--space-6);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.alb-ct-subnav__inner::-webkit-scrollbar {
+	display: none;
+}
+
+.alb-ct-subnav a {
+	flex: none;
+	padding-block: var(--space-3);
+	border-block-end: 2px solid transparent;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alb-ct-subnav a:hover,
+.alb-ct-subnav a.is-active {
+	border-block-end-color: var(--color-text);
+	color: var(--color-text);
+}
+
+/* Shared Section Chrome & Caliper Ruler */
+
+.alb-ct-sections {
+	display: grid;
+	gap: var(--space-12);
+}
+
+.alb-ct-section {
+	display: grid;
+	gap: var(--space-4);
+	scroll-margin-top: 4.5rem;
+}
+
+.alb-ct-section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.alb-ct-section__head h2 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.3;
+}
+
+.alb-ct-section__meta {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-section__link {
+	color: var(--color-accent);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 0.25rem;
+}
+
+.alb-ct-section__intro {
+	max-width: 68ch;
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-body);
+	line-height: 1.7;
+}
+
+.alb-ct-ruler {
+	position: relative;
+	block-size: 1.4375rem;
+	inline-size: 100%;
+	overflow: hidden;
+}
+
+.alb-ct-ruler::before,
+.alb-ct-ruler::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	-webkit-mask-repeat: repeat-x;
+	mask-repeat: repeat-x;
+	-webkit-mask-position: right center;
+	mask-position: right center;
+}
+
+.alb-ct-ruler::before {
+	background-color: var(--color-rule);
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='23' viewBox='0 0 48 23'%3E%3Cpath d='M9.5 11v9M19.5 11v9M29.5 11v9M39.5 11v9' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='23' viewBox='0 0 48 23'%3E%3Cpath d='M9.5 11v9M19.5 11v9M29.5 11v9M39.5 11v9' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+	-webkit-mask-size: 48px 23px;
+	mask-size: 48px 23px;
+}
+
+.alb-ct-ruler::after {
+	background-color: var(--color-text-muted);
+	opacity: 0.72;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='23' viewBox='0 0 48 23'%3E%3Cpath d='M0.5 3v17' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='23' viewBox='0 0 48 23'%3E%3Cpath d='M0.5 3v17' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+	-webkit-mask-size: 48px 23px;
+	mask-size: 48px 23px;
+}
+
+/* 3. Dark Exchange Cards */
+
+.alb-ct-exchanges-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-5);
+}
+
+.alb-ct-exchange-card {
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+}
+
+.alb-ct-exchange-card__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+.alb-ct-exchange-card__top h3 {
+	margin: 0;
+	color: var(--color-data-text);
+	font-size: var(--font-size-card-title);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-ct-exchange-badge {
+	padding: 0.125rem var(--space-3);
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-pill);
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-exchange-card__price {
+	justify-self: start;
+	margin: 0;
+	color: var(--color-data-text);
+	font-size: clamp(1.875rem, 2.6vw, 2.375rem);
+	font-weight: var(--font-weight-black);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+.alb-ct-exchange-card__delta {
+	justify-self: start;
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-exchange-card__delta.is-up {
+	color: var(--color-data-up);
+}
+
+.alb-ct-exchange-card__delta.is-down {
+	color: var(--color-data-down);
+}
+
+.alb-ct-exchange-card__meta {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin: var(--space-1) 0 0;
+	padding-block: var(--space-3);
+	border-block: 1px solid var(--color-data-rule);
+}
+
+.alb-ct-exchange-card__meta dt {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-exchange-card__meta dd {
+	margin: 0.125rem 0 0;
+	color: var(--color-data-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-exchange-card__link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	color: var(--color-data-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	text-decoration: none;
+}
+
+.alb-ct-exchange-card__link:hover {
+	text-decoration: underline;
+}
+
+.alb-ct-featured-symbols {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.alb-ct-featured-symbols__label {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-symbol-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-block-size: 2rem;
+	padding-inline: var(--space-3);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-pill);
+	background: var(--color-panel);
+	color: var(--color-text);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	text-decoration: none;
+}
+
+.alb-ct-symbol-pill small {
+	color: var(--color-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-symbol-pill:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+}
+
+/* 4. Regulators Table Card */
+
+.alb-ct-reg-card {
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+}
+
+.alb-ct-reg-row {
+	display: grid;
+	grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: start;
+	gap: var(--space-6);
+	padding: var(--space-5) var(--space-6);
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-ct-reg-row:last-child {
+	border-block-end: 0;
+}
+
+.alb-ct-reg-row__name {
+	color: var(--color-text);
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1.45;
+}
+
+.alb-ct-reg-row__col small {
+	display: block;
+	margin-block-end: 0.25rem;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-reg-row__col p {
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.6;
+}
+
+.alb-ct-reg-row__link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--color-accent);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alb-ct-reg-row__link a:hover {
+	text-decoration: underline;
+}
+
+.alb-ct-reg-callout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	padding: var(--space-3) var(--space-5);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-page);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-reg-callout a {
+	color: var(--color-accent);
+	font-weight: var(--font-weight-bold);
+}
+
+/* 5. Top Brokers Embedded Rows */
+
+.alb-ct-brokers-table {
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+	overflow: hidden;
+}
+
+.alb-ct-brokers-head,
+.alb-ct-broker-row {
+	display: grid;
+	grid-template-columns: minmax(16rem, 2.2fr) 6.5rem 7.5rem 7.5rem 9rem 8.5rem;
+	align-items: center;
+	gap: var(--space-4);
+	padding: var(--space-4) var(--space-5);
+}
+
+.alb-ct-brokers-head {
+	border-block-end: 1px solid var(--color-rule);
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-broker-row {
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-ct-broker-row:last-child {
+	border-block-end: 0;
+}
+
+.alb-ct-broker-ident {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-width: 0;
+}
+
+.alb-ct-broker-rank {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-broker-mark {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	font-size: 1.125rem;
+	font-weight: var(--font-weight-black);
+}
+
+.alb-ct-broker-info {
+	display: grid;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.alb-ct-broker-title-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.alb-ct-broker-title-line a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.alb-ct-broker-title-line a:hover {
+	color: var(--color-accent);
+}
+
+.alb-ct-broker-flag {
+	padding: 0.125rem var(--space-2);
+	border-radius: var(--radius-pill);
+	background: var(--color-flag);
+	color: var(--color-text);
+	font-size: 0.6875rem;
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-ct-broker-type {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-broker-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.alb-ct-broker-tags li {
+	padding: 0.125rem var(--space-2);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-pill);
+	background: var(--color-page);
+	color: var(--color-text-body);
+	font-size: 0.6875rem;
+	font-weight: var(--font-weight-semibold);
+}
+
+.alb-ct-broker-score span {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.125rem;
+	padding: 0.25rem var(--space-3);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-black);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-broker-score small {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-broker-metric strong {
+	color: var(--color-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-mobile-label {
+	display: none;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-broker-actions {
+	display: grid;
+	gap: 0.375rem;
+	justify-items: stretch;
+}
+
+.alb-ct-broker-review-link {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	text-align: center;
+	text-decoration: none;
+}
+
+.alb-ct-broker-review-link:hover {
+	color: var(--color-accent);
+	text-decoration: underline;
+}
+
+.alb-ct-brokers-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font-size: var(--font-size-small);
+	color: var(--color-text-muted);
+}
+
+.alb-ct-brokers-foot p {
+	margin: 0;
+}
+
+.alb-ct-brokers-foot p a {
+	margin-inline-start: var(--space-2);
+	color: var(--color-accent);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-brokers-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-5);
+}
+
+.alb-ct-brokers-links a {
+	color: var(--color-accent);
+	font-weight: var(--font-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 0.25rem;
+}
+
+/* 6. Dark Currency Card */
+
+.alb-ct-currency-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-8);
+	padding: var(--space-8);
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+}
+
+.alb-ct-currency-card__rate {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.alb-ct-currency-card__pair {
+	justify-self: start;
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-currency-card__value {
+	justify-self: start;
+	margin: 0;
+	color: var(--color-data-text);
+	font-size: clamp(2rem, 3vw, 2.75rem);
+	font-weight: var(--font-weight-black);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+.alb-ct-currency-card__delta {
+	justify-self: start;
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-currency-card__delta.is-up {
+	color: var(--color-data-up);
+}
+
+.alb-ct-currency-card__delta.is-down {
+	color: var(--color-data-down);
+}
+
+.alb-ct-currency-card__note {
+	margin: 0;
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	line-height: 1.6;
+}
+
+.alb-ct-currency-card__table {
+	display: grid;
+	margin: 0;
+}
+
+.alb-ct-currency-card__table > div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-block: var(--space-3);
+	border-block-end: 1px solid var(--color-data-rule);
+}
+
+.alb-ct-currency-card__table > div:last-child {
+	border-block-end: 0;
+}
+
+.alb-ct-currency-card__table dt {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-currency-card__table dd {
+	margin: 0;
+	color: var(--color-data-text);
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-extrabold);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-currency-card__actions {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-2);
+}
+
+.alb-ct-currency-card__sublink {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	text-decoration: none;
+}
+
+.alb-ct-currency-card__sublink:hover {
+	color: var(--color-data-text);
+	text-decoration: underline;
+}
+
+/* 7. News List */
+
+.alb-ct-news-list {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.alb-ct-news-list li {
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-ct-news-list a {
+	display: grid;
+	grid-template-columns: 7rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: var(--space-4);
+	padding-block: var(--space-4);
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.alb-ct-news-list a:hover strong {
+	color: var(--color-accent);
+}
+
+.alb-ct-news-time {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-news-body {
+	display: grid;
+	gap: 0.25rem;
+}
+
+.alb-ct-news-body strong {
+	font-size: var(--font-size-card-title);
+	font-weight: var(--font-weight-bold);
+	line-height: 1.45;
+}
+
+.alb-ct-news-body small {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* 8. Country FAQs (RTL physical-border up/down chevrons) */
+
+.alb-ct-faq-list {
+	display: grid;
+	border-block-start: 1px solid var(--color-rule);
+}
+
+.alb-ct-faq-item {
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-ct-faq-item summary {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-block: var(--space-4);
+	color: var(--color-text);
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-extrabold);
+	list-style: none;
+	cursor: pointer;
+}
+
+.alb-ct-faq-item summary::-webkit-details-marker {
+	display: none;
+}
+
+.alb-ct-faq-item summary::after {
+	flex: none;
+	inline-size: 0.5625rem;
+	block-size: 0.5625rem;
+	content: "";
+	border-right: 2px solid var(--color-text-muted);
+	border-bottom: 2px solid var(--color-text-muted);
+	transform: rotate(45deg);
+	transition: transform 150ms ease;
+}
+
+.alb-ct-faq-item[open] summary::after {
+	transform: rotate(-135deg);
+}
+
+.alb-ct-faq-item p {
+	max-width: 72ch;
+	margin: 0 0 var(--space-4);
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.75;
+}
+
+/* 9. Countries Grid, Coming Soon & Archive */
+
+.alb-ct-countries-section {
+	margin-block-start: var(--space-12);
+}
+
+.alb-ct-countries-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+
+.alb-ct-country-tile {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+	color: var(--color-text);
+	text-decoration: none;
+	transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.alb-ct-country-tile:hover {
+	border-color: var(--color-accent);
+}
+
+.alb-ct-country-tile.is-current {
+	border-color: var(--color-accent);
+	background: var(--color-accent-soft);
+}
+
+.alb-ct-country-tile__code {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-black);
+}
+
+.alb-ct-country-tile__text {
+	display: grid;
+	gap: 0.125rem;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.alb-ct-country-tile__text strong {
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-ct-country-tile__text small {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-country-tile__pill {
+	flex: none;
+	padding: 0.125rem var(--space-2);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-pill);
+	background: var(--color-page);
+	color: var(--color-text-muted);
+	font-size: 0.6875rem;
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-ct-country-tile__pill.is-current {
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+}
+
+.alb-ct-country-tile__arrow {
+	color: var(--color-text-muted);
+	font-size: 1.125rem;
+}
+
+.alb-ct-bottom-notes {
+	display: grid;
+	gap: var(--space-5);
+	margin-block-start: var(--space-4);
+	padding-block-start: var(--space-5);
+	border-block-start: 1px solid var(--color-rule);
+}
+
+.alb-ct-upcoming-arab summary {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	color: var(--color-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	list-style: none;
+	cursor: pointer;
+}
+
+.alb-ct-upcoming-arab summary::-webkit-details-marker {
+	display: none;
+}
+
+.alb-ct-upcoming-arab summary::before {
+	flex: none;
+	inline-size: 0.4375rem;
+	block-size: 0.4375rem;
+	content: "";
+	border-right: 1.75px solid var(--color-text);
+	border-bottom: 1.75px solid var(--color-text);
+	transform: rotate(45deg);
+	transition: transform 150ms ease;
+}
+
+.alb-ct-upcoming-arab[open] summary::before {
+	transform: rotate(-135deg);
+}
+
+.alb-ct-upcoming-arab p {
+	max-width: 72ch;
+	margin: var(--space-2) 0 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-small);
+	line-height: 1.75;
+}
+
+.alb-ct-disclaimer {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	line-height: 1.75;
+}
+
+/* Coming Soon View */
+
+.alb-ct-coming-soon {
+	display: grid;
+	gap: var(--space-5);
+	padding: var(--space-8);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+}
+
+.alb-ct-coming-soon__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+}
+
+.alb-ct-coming-soon__head h1 {
+	margin: var(--space-1) 0 0;
+	color: var(--color-text);
+	font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+	font-weight: var(--font-weight-black);
+}
+
+.alb-ct-soon-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem var(--space-3);
+	border-radius: var(--radius-pill);
+	background: var(--color-flag);
+	color: var(--color-text);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-ct-coming-soon__copy {
+	max-width: 64ch;
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-body);
+	line-height: 1.75;
+}
+
+.alb-ct-coming-soon__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+/* Countries Archive View */
+
+.alb-ct-archive-header {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.alb-ct-archive-header h1 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.875rem, 3vw, 2.375rem);
+	font-weight: var(--font-weight-black);
+}
+
+.alb-ct-archive-header p {
+	max-width: 64ch;
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-body);
+}
+
+.alb-ct-archive-featured-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+	gap: var(--space-5);
+}
+
+.alb-ct-archive-card {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-6);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-control);
+	background: var(--color-panel);
+}
+
+.alb-ct-archive-card__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+}
+
+.alb-ct-archive-card__head h3 {
+	margin: var(--space-1) 0 0;
+	font-size: var(--font-size-h2);
+	font-weight: var(--font-weight-black);
+}
+
+.alb-ct-archive-card__head a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.alb-ct-archive-card__head a:hover {
+	color: var(--color-accent);
+}
+
+.alb-ct-live-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem var(--space-3);
+	border-radius: var(--radius-pill);
+	background: var(--color-up-soft);
+	color: var(--color-up);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-ct-archive-card__desc {
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.7;
+}
+
+.alb-ct-archive-card__meta {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin: 0;
+	padding-block: var(--space-3);
+	border-block: 1px solid var(--color-rule);
+}
+
+.alb-ct-archive-card__meta dt {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-ct-archive-card__meta dd {
+	justify-self: start;
+	margin: 0.125rem 0 0;
+	color: var(--color-text);
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	font-variant-numeric: tabular-nums;
+}
+
+.alb-ct-archive-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+/* Responsive Breakpoints */
+
+@media (max-width: 68rem) {
+	.alb-ct-hero {
+		grid-template-columns: minmax(0, 1fr);
+		padding: var(--space-6);
+	}
+
+	.alb-ct-hero__facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.alb-ct-hero__facts > div {
+		padding-inline: 0;
+		border-inline-start: 0;
+	}
+
+	.alb-ct-exchanges-grid,
+	.alb-ct-currency-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.alb-ct-reg-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+	}
+
+	.alb-ct-brokers-head {
+		display: none;
+	}
+
+	.alb-ct-broker-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.alb-ct-broker-ident,
+	.alb-ct-broker-actions {
+		grid-column: 1 / -1;
+	}
+
+	.alb-ct-mobile-label {
+		display: block;
+	}
+
+	.alb-ct-countries-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 48rem) {
+	.alb-ct-hero,
+	.alb-ct-coming-soon,
+	.alb-ct-currency-card,
+	.alb-ct-exchange-card {
+		padding: var(--space-4);
+	}
+
+	.alb-ct-news-list a {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-1);
+	}
+
+	.alb-ct-countries-grid,
+	.alb-ct-archive-card__meta,
+	.alb-ct-archive-featured-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

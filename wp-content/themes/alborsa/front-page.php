@@ -7,27 +7,57 @@
 
 declare(strict_types=1);
 
+use function Alborsa\Theme\HomeContent\preview_fixture;
 use function Alborsa\Theme\HomeContent\published_posts;
-use function Alborsa\Theme\MarketStatus\assets;
+use function Alborsa\Theme\MarketStatus\display_assets;
+use function Alborsa\Theme\MarketStatus\preview_enabled;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$latest_news   = published_posts( 'post', 6 );
-$lead_story    = array_shift( $latest_news );
-$breaking_news = array_slice( $latest_news, 0, 5 );
-$analyses      = published_posts( 'alb_analysis', 3 );
-$guides        = published_posts( 'alb_guide', 4 );
-$market_assets = assets();
+$is_preview    = preview_enabled();
+$home_preview  = preview_fixture();
+$latest_news   = published_posts( 'post', 5 );
+$analyses      = published_posts( 'alb_analysis', 2 );
+$guides        = published_posts( 'alb_guide', 3 );
+$market_assets = display_assets();
 
 get_header();
 
 get_template_part(
-	'template-parts/home/editorial-signal',
+	'template-parts/home/market-hero',
 	null,
 	array(
-		'lead_story' => $lead_story,
+		'assets'     => $market_assets,
+		'is_preview' => $is_preview,
+	)
+);
+
+get_template_part(
+	'template-parts/home/trading-tools',
+	null,
+	array(
+		'is_preview' => $is_preview,
+	)
+);
+
+get_template_part(
+	'template-parts/home/broker-spotlight',
+	null,
+	array(
+		'is_preview' => $is_preview,
+		'broker'     => isset( $home_preview['broker'] ) && is_array( $home_preview['broker'] ) ? $home_preview['broker'] : array(),
+	)
+);
+
+get_template_part(
+	'template-parts/home/most-active',
+	null,
+	array(
+		'is_preview'  => $is_preview,
+		'assets'      => $market_assets,
+		'most_active' => isset( $home_preview['most_active'] ) && is_array( $home_preview['most_active'] ) ? $home_preview['most_active'] : array(),
 	)
 );
 
@@ -35,40 +65,45 @@ get_template_part(
 	'template-parts/home/breaking-news',
 	null,
 	array(
-		'news' => $breaking_news,
+		'news'         => $latest_news,
+		'is_preview'   => $is_preview,
+		'preview_news' => isset( $home_preview['news'] ) && is_array( $home_preview['news'] ) ? $home_preview['news'] : array(),
 	)
 );
 ?>
-<div class="site-container home-main-grid">
-	<?php
-	get_template_part(
-		'template-parts/home/market-overview',
-		null,
-		array(
-			'assets' => $market_assets,
-		)
-	);
+<section class="home-section home-editorial-split" aria-label="<?php esc_attr_e( 'التحليل والتعلّم', 'alborsa' ); ?>">
+	<div class="site-container home-editorial-split__grid">
+		<?php
+		get_template_part(
+			'template-parts/home/analysis',
+			null,
+			array(
+				'analyses'         => $analyses,
+				'is_preview'       => $is_preview,
+				'preview_analyses' => isset( $home_preview['analyses'] ) && is_array( $home_preview['analyses'] ) ? $home_preview['analyses'] : array(),
+			)
+		);
 
-	get_template_part(
-		'template-parts/home/analysis',
-		null,
-		array(
-			'analyses' => $analyses,
-		)
-	);
-	?>
-</div>
+		get_template_part(
+			'template-parts/home/education',
+			null,
+			array(
+				'guides'           => $guides,
+				'is_preview'       => $is_preview,
+				'education_levels' => isset( $home_preview['education'] ) && is_array( $home_preview['education'] ) ? $home_preview['education'] : array(),
+			)
+		);
+		?>
+	</div>
+</section>
 <?php
-get_template_part( 'template-parts/home/broker-spotlight' );
-
 get_template_part(
-	'template-parts/home/education',
+	'template-parts/home/newsletter',
 	null,
 	array(
-		'guides' => $guides,
+		'is_preview' => $is_preview,
+		'newsletter' => isset( $home_preview['newsletter'] ) && is_array( $home_preview['newsletter'] ) ? $home_preview['newsletter'] : array(),
 	)
 );
-
-get_template_part( 'template-parts/home/newsletter' );
 
 get_footer();

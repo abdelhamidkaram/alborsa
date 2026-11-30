@@ -18,7 +18,24 @@ final class AssetMeta {
 	public const ISIN              = 'alb_isin';
 	public const OFFICIAL_WEBSITE  = 'alb_official_website';
 	public const LISTING_STATUS    = 'alb_listing_status';
+	public const MARKET_GROUP      = 'alb_asset_market_group';
+	public const UNIT              = 'alb_asset_unit';
+	public const VOLUME_LABEL      = 'alb_asset_volume_label';
+	public const STAT4_LABEL       = 'alb_asset_stat4_label';
+	public const STAT4_VALUE       = 'alb_asset_stat4_value';
+	public const META3_LABEL       = 'alb_asset_meta3_label';
+	public const META3_VALUE       = 'alb_asset_meta3_value';
+	public const META4_LABEL       = 'alb_asset_meta4_label';
+	public const SPARK_SERIES      = 'alb_asset_spark_series';
 	public const PROVIDER_MAPPINGS = '_alb_provider_mappings';
+
+	public const MARKET_GROUPS = array(
+		'tadawul',
+		'uae',
+		'forex',
+		'commodities',
+		'crypto',
+	);
 
 	public function register(): void {
 		$this->register_string( self::CANONICAL_SYMBOL, array( $this, 'sanitize_symbol' ) );
@@ -27,6 +44,15 @@ final class AssetMeta {
 		$this->register_string( self::ISIN, array( $this, 'sanitize_isin' ) );
 		$this->register_string( self::OFFICIAL_WEBSITE, array( $this, 'sanitize_http_url' ) );
 		$this->register_string( self::LISTING_STATUS, array( $this, 'sanitize_listing_status' ) );
+		$this->register_string( self::MARKET_GROUP, array( $this, 'sanitize_market_group' ) );
+		$this->register_string( self::UNIT, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::VOLUME_LABEL, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::STAT4_LABEL, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::STAT4_VALUE, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::META3_LABEL, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::META3_VALUE, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::META4_LABEL, array( $this, 'sanitize_label' ) );
+		$this->register_string( self::SPARK_SERIES, array( $this, 'sanitize_spark_series' ) );
 		$this->register_provider_mappings();
 	}
 
@@ -62,6 +88,43 @@ final class AssetMeta {
 		$normalized_status = sanitize_key( $this->scalar_string( $status ) );
 
 		return strlen( $normalized_status ) <= 32 ? $normalized_status : '';
+	}
+
+	public function sanitize_market_group( mixed $group ): string {
+		$normalized = sanitize_key( $this->scalar_string( $group ) );
+
+		return in_array( $normalized, self::MARKET_GROUPS, true ) ? $normalized : '';
+	}
+
+	public function sanitize_label( mixed $value ): string {
+		$clean = sanitize_text_field( $this->scalar_string( $value ) );
+
+		return mb_strlen( $clean ) <= 120 ? $clean : mb_substr( $clean, 0, 120 );
+	}
+
+	public function sanitize_spark_series( mixed $series ): string {
+		$raw = $this->scalar_string( $series );
+		if ( '' === trim( $raw ) ) {
+			return '';
+		}
+
+		$parts = preg_split( '/[\s,،]+/u', trim( $raw ) );
+		if ( ! is_array( $parts ) ) {
+			return '';
+		}
+
+		$numbers = array();
+		foreach ( $parts as $part ) {
+			if ( '' === $part || ! is_numeric( $part ) ) {
+				continue;
+			}
+			$numbers[] = (string) round( (float) $part, 6 );
+			if ( count( $numbers ) >= 48 ) {
+				break;
+			}
+		}
+
+		return implode( ',', $numbers );
 	}
 
 	/**

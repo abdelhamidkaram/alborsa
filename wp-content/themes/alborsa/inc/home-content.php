@@ -1,6 +1,6 @@
 <?php
 /**
- * Bounded content queries for the homepage templates.
+ * Bounded content queries and presentation helpers for homepage templates.
  *
  * @package Alborsa
  */
@@ -8,6 +8,8 @@
 declare(strict_types=1);
 
 namespace Alborsa\Theme\HomeContent;
+
+use function Alborsa\Theme\MarketStatus\preview_enabled;
 
 if ( ! \defined( 'ABSPATH' ) ) {
 	exit;
@@ -55,4 +57,54 @@ function post_summary( \WP_Post $content_post ): string {
 	}
 
 	return wp_strip_all_tags( $summary );
+}
+
+/**
+ * Load homepage preview fixtures when preview mode is active.
+ *
+ * @return array<string, mixed>
+ */
+function preview_fixture(): array {
+	if ( ! preview_enabled() ) {
+		return array();
+	}
+
+	static $fixture = null;
+
+	if ( null === $fixture ) {
+		$fixture = require __DIR__ . '/fixtures/home-preview.php';
+	}
+
+	return $fixture;
+}
+
+/**
+ * Render a consistent homepage section header with the signature caliper ruler.
+ *
+ * @param string $heading_id HTML id for aria-labelledby.
+ * @param string $title      Section title.
+ * @param string $link_label Optional action link label.
+ * @param string $link_url   Optional action link URL.
+ * @param string $meta       Optional muted metadata aligned opposite the title.
+ */
+function section_header(
+	string $heading_id,
+	string $title,
+	string $link_label = '',
+	string $link_url = '',
+	string $meta = ''
+): void {
+	?>
+	<header class="home-section__header">
+		<div class="home-section__heading-row">
+			<h2 id="<?php echo esc_attr( $heading_id ); ?>"><?php echo esc_html( $title ); ?></h2>
+			<?php if ( '' !== $link_label && '' !== $link_url ) : ?>
+				<a class="home-section__action" href="<?php echo esc_url( $link_url ); ?>"><?php echo esc_html( $link_label ); ?></a>
+			<?php elseif ( '' !== $meta ) : ?>
+				<p class="home-section__meta"><?php echo esc_html( $meta ); ?></p>
+			<?php endif; ?>
+		</div>
+		<div class="home-ruler" aria-hidden="true"></div>
+	</header>
+	<?php
 }

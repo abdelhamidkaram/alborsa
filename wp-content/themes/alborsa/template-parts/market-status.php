@@ -7,42 +7,52 @@
 
 declare(strict_types=1);
 
-use function Alborsa\Theme\MarketStatus\assets;
+use function Alborsa\Theme\MarketStatus\display_assets;
+use function Alborsa\Theme\MarketStatus\preview_change;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$market_assets = assets();
+$market_assets  = display_assets();
+$market_preview = isset( $market_assets[0]['price'] );
 ?>
 <section class="market-ticker" aria-labelledby="market-ticker-title" data-market-ticker data-ticker-state="running">
 	<h2 id="market-ticker-title" class="screen-reader-text"><?php esc_html_e( 'أسعار السوق', 'alborsa' ); ?></h2>
 	<p class="market-ticker__summary">
-		<span><?php esc_html_e( 'آخر تحديث', 'alborsa' ); ?></span>
-		<time data-market-ticker-time>—</time>
+		<?php if ( $market_preview ) : ?>
+			<strong class="market-preview-label"><?php esc_html_e( 'بيانات تجريبية', 'alborsa' ); ?></strong>
+			<time datetime="15:00">15:00</time>
+		<?php else : ?>
+			<span><?php esc_html_e( 'آخر تحديث', 'alborsa' ); ?></span>
+			<time data-market-ticker-time>—</time>
+		<?php endif; ?>
 	</p>
 
 	<?php if ( array() !== $market_assets ) : ?>
-		<div class="market-ticker__viewport">
+		<div class="market-ticker__viewport" tabindex="0" role="group" aria-labelledby="market-ticker-title">
 			<div class="market-ticker__track">
-				<?php for ( $group_index = 0; $group_index < 2; $group_index++ ) : ?>
-					<?php if ( 0 === $group_index ) : ?>
-						<ul class="market-ticker__group" aria-label="<?php esc_attr_e( 'الأصول المتاحة في سجل السوق', 'alborsa' ); ?>">
-					<?php else : ?>
-						<ul class="market-ticker__group" aria-hidden="true" inert>
-					<?php endif; ?>
-						<?php foreach ( $market_assets as $market_asset ) : ?>
-							<li>
+				<ul class="market-ticker__group">
+					<?php foreach ( $market_assets as $market_asset ) : ?>
+						<li>
+							<?php if ( $market_preview ) : ?>
+								<?php $sample_change = preview_change( $market_asset['change'] ); ?>
+								<span class="market-ticker__sample">
+									<strong dir="auto"><?php echo esc_html( $market_asset['symbol'] ); ?></strong>
+									<span class="market-ticker__price" dir="ltr"><?php echo esc_html( $market_asset['price'] ); ?></span>
+									<span class="market-ticker__change <?php echo esc_attr( $sample_change['class'] ); ?>" dir="ltr"><?php echo esc_html( $sample_change['text'] ); ?></span>
+								</span>
+							<?php else : ?>
 								<a href="<?php echo esc_url( $market_asset['url'] ); ?>" data-alborsa-quote="<?php echo esc_attr( (string) $market_asset['id'] ); ?>">
 									<strong dir="auto"><?php echo esc_html( '' !== $market_asset['symbol'] ? $market_asset['symbol'] : $market_asset['title'] ); ?></strong>
 									<span class="market-ticker__price" dir="ltr" data-quote-price>—</span>
 									<span class="market-ticker__change" dir="ltr" data-quote-change>—</span>
 									<small class="screen-reader-text" data-quote-status><?php esc_html_e( 'غير متاح', 'alborsa' ); ?></small>
 								</a>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endfor; ?>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 		</div>
 

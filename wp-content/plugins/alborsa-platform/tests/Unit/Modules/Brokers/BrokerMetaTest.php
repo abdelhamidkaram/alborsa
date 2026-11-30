@@ -68,6 +68,18 @@ final class BrokerMetaTest extends UnitTestCase {
 
 		self::assertFalse( $registrations[ BrokerMeta::LICENSES ]['show_in_rest'] );
 		self::assertTrue( $registrations[ BrokerMeta::LEGAL_NAME ]['show_in_rest'] );
+		self::assertTrue( $registrations[ BrokerMeta::EDITORIAL_SCORE ]['show_in_rest'] );
+		self::assertTrue( $registrations[ BrokerMeta::FEATURED_BADGE ]['show_in_rest'] );
 		self::assertSame( 'array', $registrations[ BrokerMeta::PLATFORMS ]['type'] );
+		self::assertSame( 'array', $registrations[ BrokerMeta::HIGHLIGHT_TAGS ]['type'] );
+	}
+
+	public function test_editorial_score_sanitizes_to_one_decimal_within_zero_to_ten(): void {
+		$meta = new BrokerMeta();
+
+		self::assertSame( '9.2', $meta->sanitize_score( ' 9.2 ' ) );
+		self::assertSame( '10.0', $meta->sanitize_score( '10' ) );
+		self::assertSame( '', $meta->sanitize_score( '10.5' ) );
+		self::assertSame( '', $meta->sanitize_score( '-1' ) );
 	}
 }

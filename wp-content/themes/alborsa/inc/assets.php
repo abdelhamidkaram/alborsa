@@ -52,12 +52,235 @@ function enqueue_assets(): void {
 		asset_version( '/assets/css/mobile-system.css' )
 	);
 
+	if ( is_front_page() ) {
+		wp_enqueue_style(
+			'alborsa-theme-home',
+			ALBORSA_THEME_URL . '/assets/css/home.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/home.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-home',
+			ALBORSA_THEME_URL . '/assets/js/home.js',
+			array(),
+			asset_version( '/assets/js/home.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-home',
+			'alborsaHome',
+			array(
+				'calcInvalid'       => __( 'أدخل قيماً موجبة مع اختلاف سعر الدخول عن وقف الخسارة.', 'alborsa' ),
+				'calcStopEqual'     => __( 'يجب أن يختلف سعر وقف الخسارة عن سعر الدخول.', 'alborsa' ),
+				'newsletterInvalid' => __( 'أدخل بريداً إلكترونياً صحيحاً للمتابعة.', 'alborsa' ),
+				'newsletterPreview' => __( 'وضع المعاينة: لم يُحفظ البريد الإلكتروني. يُفعّل الاشتراك الفعلي بعد ربط مزود النشرة المعتمد.', 'alborsa' ),
+				'fromPrefix'        => __( 'عن', 'alborsa' ),
+			)
+		);
+	}
+
+	if ( is_page( 'aswaq' ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-markets',
+			ALBORSA_THEME_URL . '/assets/css/markets.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/markets.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-markets',
+			ALBORSA_THEME_URL . '/assets/js/markets.js',
+			array(),
+			asset_version( '/assets/js/markets.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-markets',
+			'alborsaMarkets',
+			array(
+				'allLabel'           => __( 'الكل', 'alborsa' ),
+				'assetCountSuffix'   => __( 'أصلاً', 'alborsa' ),
+				'emptyState'         => __( 'لا توجد أصول مطابقة للبحث.', 'alborsa' ),
+				'addWatch'           => __( '+ أضف للمراقبة', 'alborsa' ),
+				'inWatch'            => __( '✓ في المراقبة', 'alborsa' ),
+				'aboutPrefix'        => __( 'نبذة عن', 'alborsa' ),
+				'allNewsPrefix'      => __( 'كل أخبار', 'alborsa' ),
+				'baselineDay'        => __( 'إغلاق أمس', 'alborsa' ),
+				'baselineWeek'       => __( 'بداية الأسبوع', 'alborsa' ),
+				'baselineMonth'      => __( 'قبل شهر', 'alborsa' ),
+				'baselineYear'       => __( 'بداية العام', 'alborsa' ),
+				'baselineCopyPrefix' => __( 'عن', 'alborsa' ),
+				'defaultStat4'       => __( 'الكمية', 'alborsa' ),
+				'defaultMeta3'       => __( 'القطاع', 'alborsa' ),
+				'defaultMeta4'       => __( 'العملة', 'alborsa' ),
+			)
+		);
+	}
+
+	if ( is_page( 'contact' ) || is_page_template( 'page-contact.php' ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-contact',
+			ALBORSA_THEME_URL . '/assets/css/contact.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/contact.css' )
+		);
+
+		$contact_settings = class_exists( \Alborsa\Platform\Modules\Contact\ContactModule::class )
+			? \Alborsa\Platform\Modules\Contact\ContactModule::page_context()['channels']
+			: array();
+
+		if ( ! empty( $contact_settings['turnstile_enabled'] ) ) {
+			wp_enqueue_script(
+				'cloudflare-turnstile',
+				'https://challenges.cloudflare.com/turnstile/v0/api.js',
+				array(),
+				null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- External Turnstile script.
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
+
+		wp_enqueue_script(
+			'alborsa-theme-contact',
+			ALBORSA_THEME_URL . '/assets/js/contact.js',
+			array(),
+			asset_version( '/assets/js/contact.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-contact',
+			'alborsaContact',
+			array(
+				'endpoint' => esc_url_raw( rest_url( 'alborsa/v1/contact' ) ),
+				'nonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
+				'strings'  => array(
+					'invalidName'      => __( 'يرجى إدخال اسمك (حرفان على الأقل).', 'alborsa' ),
+					'invalidEmail'     => __( 'يرجى إدخال بريد إلكتروني صحيح.', 'alborsa' ),
+					'invalidMessage'   => __( 'يرجى كتابة تفاصيل رسالتك (10 أحرف على الأقل).', 'alborsa' ),
+					'invalidHuman'     => __( 'يرجى تأكيد أنك لست برنامجاً آلياً.', 'alborsa' ),
+					'invalidTurnstile' => __( 'يرجى إكمال التحقق الأمني قبل الإرسال.', 'alborsa' ),
+					'requestError'     => __( 'تعذر إرسال الرسالة حالياً. يرجى المحاولة مرة أخرى.', 'alborsa' ),
+					'sentFallback'     => __( 'تم استلام رسالتك بنجاح.', 'alborsa' ),
+				),
+			)
+		);
+	}
+
+	if ( is_singular( 'alb_country' ) || is_post_type_archive( 'alb_country' ) || is_page( 'adawat' ) || is_post_type_archive( 'alb_guide' ) || is_singular( 'alb_analysis' ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-country',
+			ALBORSA_THEME_URL . '/assets/css/country.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/country.css' )
+		);
+	}
+
 	if ( is_home() || is_page( 'news' ) || is_singular( 'post' ) ) {
 		wp_enqueue_style(
 			'alborsa-theme-news',
 			ALBORSA_THEME_URL . '/assets/css/news.css',
 			array( 'alborsa-theme-mobile-system' ),
 			asset_version( '/assets/css/news.css' )
+		);
+	}
+
+	if ( should_load_brokers_assets() ) {
+		wp_enqueue_style(
+			'alborsa-theme-brokers-pattern',
+			ALBORSA_THEME_URL . '/assets/css/brokers-pattern.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/brokers-pattern.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-brokers-pattern',
+			ALBORSA_THEME_URL . '/assets/js/brokers-pattern.js',
+			array(),
+			asset_version( '/assets/js/brokers-pattern.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-brokers-pattern',
+			'alborsaBrokersPattern',
+			array(
+				'resetFilters'   => __( 'مسح الفلاتر', 'alborsa' ),
+				'emptyState'     => __( 'لا يوجد وسطاء يطابقون معايير التصفية الحالية.', 'alborsa' ),
+				'addCompare'     => __( '+ قارن', 'alborsa' ),
+				'inCompare'      => __( 'مُختار', 'alborsa' ),
+				'compareNow'     => __( 'قارن الآن', 'alborsa' ),
+				'clearCompare'   => __( 'مسح', 'alborsa' ),
+				'removeItem'     => __( 'إزالة من المقارنة', 'alborsa' ),
+				'selectMore'     => __( 'اختر وسيطين على الأقل للمقارنة.', 'alborsa' ),
+				'maxCompare'     => __( 'يمكن مقارنة 3 وسطاء كحد أقصى.', 'alborsa' ),
+				'compareTitle'   => __( 'مقارنة الوسطاء المختارين', 'alborsa' ),
+				'close'          => __( 'إغلاق', 'alborsa' ),
+				'sortLabel'      => __( 'ترتيب الوسطاء', 'alborsa' ),
+				'sortRating'     => __( 'الأعلى تقييماً', 'alborsa' ),
+				'sortCommission' => __( 'أقل عمولة', 'alborsa' ),
+				'sortDeposit'    => __( 'أقل إيداع', 'alborsa' ),
+				'colField'       => __( 'المعيار', 'alborsa' ),
+				'colType'        => __( 'نوع الوسيط', 'alborsa' ),
+				'colScore'       => __( 'التقييم', 'alborsa' ),
+				'colDeposit'     => __( 'الحد الأدنى', 'alborsa' ),
+				'colCommission'  => __( 'العمولة', 'alborsa' ),
+				'colPlatforms'   => __( 'المنصات', 'alborsa' ),
+				'colFeatures'    => __( 'المزايا', 'alborsa' ),
+			)
+		);
+	}
+
+	if ( is_singular( 'alb_broker' ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-brokers-pattern',
+			ALBORSA_THEME_URL . '/assets/css/brokers-pattern.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/brokers-pattern.css' )
+		);
+
+		wp_enqueue_style(
+			'alborsa-theme-broker-review',
+			ALBORSA_THEME_URL . '/assets/css/broker-review.css',
+			array( 'alborsa-theme-brokers-pattern' ),
+			asset_version( '/assets/css/broker-review.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-broker-review',
+			ALBORSA_THEME_URL . '/assets/js/broker-review.js',
+			array(),
+			asset_version( '/assets/js/broker-review.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-broker-review',
+			'alborsaBrokerReview',
+			array(
+				'copied'     => __( 'تم نسخ رابط مراجعة الوسيط.', 'alborsa' ),
+				'copyFailed' => __( 'تعذر نسخ الرابط، يمكنك نسخه من شريط العنوان.', 'alborsa' ),
+			)
 		);
 	}
 
@@ -159,6 +382,35 @@ function enqueue_assets(): void {
 			),
 		)
 	);
+}
+
+/**
+ * Check whether the current view needs the Brokers directory CSS/JS assets.
+ */
+function should_load_brokers_assets(): bool {
+	if ( is_post_type_archive( 'alb_broker' ) || is_page( 'brokers' ) ) {
+		return true;
+	}
+
+	return has_brokers_pattern_content();
+}
+
+/**
+ * Check whether the current singular view uses any Brokers Gutenberg block pattern.
+ */
+function has_brokers_pattern_content(): bool {
+	if ( ! is_singular() ) {
+		return false;
+	}
+
+	$post_id = get_queried_object_id();
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+
+	$content = (string) get_post_field( 'post_content', $post_id );
+
+	return str_contains( $content, 'alb-bp-' );
 }
 
 /**

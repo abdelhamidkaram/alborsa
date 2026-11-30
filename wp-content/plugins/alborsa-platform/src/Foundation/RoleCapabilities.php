@@ -13,16 +13,16 @@ defined( 'ABSPATH' ) || exit;
 
 final class RoleCapabilities {
 	public const MANAGE_PLATFORM          = 'manage_alborsa_platform';
-	public const EDIT_CONTENT             = 'edit_alborsa_contents';
-	public const EDIT_OTHERS_CONTENT      = 'edit_others_alborsa_contents';
-	public const EDIT_PRIVATE_CONTENT     = 'edit_private_alborsa_contents';
-	public const EDIT_PUBLISHED_CONTENT   = 'edit_published_alborsa_contents';
-	public const PUBLISH_CONTENT          = 'publish_alborsa_contents';
-	public const READ_PRIVATE_CONTENT     = 'read_private_alborsa_contents';
-	public const DELETE_CONTENT           = 'delete_alborsa_contents';
-	public const DELETE_OTHERS_CONTENT    = 'delete_others_alborsa_contents';
-	public const DELETE_PRIVATE_CONTENT   = 'delete_private_alborsa_contents';
-	public const DELETE_PUBLISHED_CONTENT = 'delete_published_alborsa_contents';
+	public const EDIT_CONTENT             = 'edit_alb_contents';
+	public const EDIT_OTHERS_CONTENT      = 'edit_others_alb_contents';
+	public const EDIT_PRIVATE_CONTENT     = 'edit_private_alb_contents';
+	public const EDIT_PUBLISHED_CONTENT   = 'edit_published_alb_contents';
+	public const PUBLISH_CONTENT          = 'publish_alb_contents';
+	public const READ_PRIVATE_CONTENT     = 'read_private_alb_contents';
+	public const DELETE_CONTENT           = 'delete_alb_contents';
+	public const DELETE_OTHERS_CONTENT    = 'delete_others_alb_contents';
+	public const DELETE_PRIVATE_CONTENT   = 'delete_private_alb_contents';
+	public const DELETE_PUBLISHED_CONTENT = 'delete_published_alb_contents';
 
 	public const CONTENT_EDITOR_CAPABILITIES = array(
 		self::EDIT_CONTENT,
