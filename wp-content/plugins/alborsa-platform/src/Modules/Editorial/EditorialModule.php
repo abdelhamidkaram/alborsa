@@ -30,6 +30,9 @@ final class EditorialModule implements Module {
 		$meta = new EditorialMeta();
 		$meta->register();
 		( new EditorialAdminMetaBox( $meta ) )->register();
+		$analysis_meta = new AnalysisMeta();
+		$analysis_meta->register();
+		( new AnalysisAdminMetaBox( $analysis_meta ) )->register();
 		( new ContentAssetsAdminMetaBox() )->register();
 		$static_page_meta = new StaticPageMeta();
 		$static_page_meta->register();

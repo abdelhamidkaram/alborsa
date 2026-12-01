@@ -181,12 +181,47 @@ function enqueue_assets(): void {
 		);
 	}
 
-	if ( is_singular( 'alb_country' ) || is_post_type_archive( 'alb_country' ) || is_page( 'adawat' ) || is_post_type_archive( 'alb_guide' ) || is_singular( 'alb_analysis' ) ) {
+	if ( is_singular( 'alb_country' ) || is_post_type_archive( 'alb_country' ) || is_page( 'adawat' ) || is_post_type_archive( 'alb_guide' ) ) {
 		wp_enqueue_style(
 			'alborsa-theme-country',
 			ALBORSA_THEME_URL . '/assets/css/country.css',
 			array( 'alborsa-theme-mobile-system' ),
 			asset_version( '/assets/css/country.css' )
+		);
+	}
+
+	if ( is_singular( 'alb_analysis' ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-analysis',
+			ALBORSA_THEME_URL . '/assets/css/analysis.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/analysis.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-analysis',
+			ALBORSA_THEME_URL . '/assets/js/analysis.js',
+			array(),
+			asset_version( '/assets/js/analysis.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		wp_localize_script(
+			'alborsa-theme-analysis',
+			'alborsaAnalysis',
+			array(
+				'restBase'   => esc_url_raw( rest_url( 'alborsa/v1/' ) ),
+				'saveLabel'  => __( 'احفظ المقال', 'alborsa' ),
+				'savedLabel' => __( 'تم الحفظ', 'alborsa' ),
+				'savedMsg'   => __( 'تم حفظ التحليل في متصفحك.', 'alborsa' ),
+				'removedMsg' => __( 'تمت إزالة التحليل من المحفوظات.', 'alborsa' ),
+				'shared'     => __( 'تمت مشاركة التحليل.', 'alborsa' ),
+				'copied'     => __( 'تم نسخ رابط التحليل.', 'alborsa' ),
+				'copyFailed' => __( 'تعذر نسخ الرابط. انسخه من شريط العنوان.', 'alborsa' ),
+			)
 		);
 	}
 

@@ -27,6 +27,9 @@
 		<custom-field action="translate">alb_investor_note</custom-field>
 		<custom-field action="translate">alb_static_page_layout</custom-field>
 		<custom-field action="translate">alb_static_page_section</custom-field>
+		<custom-field action="translate">alb_analysis_assets_note</custom-field>
+		<custom-field action="translate">alb_analysis_author_bio</custom-field>
+		<custom-field action="translate">alb_analysis_faqs</custom-field>
 	</custom-fields>
 	<custom-types>
 		<custom-type translate="1">alb_analysis</custom-type>

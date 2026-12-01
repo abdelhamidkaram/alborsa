@@ -409,6 +409,7 @@
 	background: var(--color-panel);
 	color: var(--color-text);
 	text-decoration: none;
+	grid-auto-flow: column;
 }
 
 .news-pagination .current {
@@ -430,7 +431,6 @@
 }
 
 .news-article__header h1 {
-	max-inline-size: 32rem;
 	font-size: clamp(2rem, 3.25vw, 2.75rem);
 	font-weight: var(--font-weight-black);
 	line-height: 1.25;
