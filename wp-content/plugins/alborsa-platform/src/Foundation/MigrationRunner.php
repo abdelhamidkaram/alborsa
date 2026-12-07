@@ -14,12 +14,13 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 final class MigrationRunner {
-	public const LATEST_VERSION         = 6;
-	public const VERSION_OPTION         = 'alborsa_platform_db_version';
-	public const LOCK_OPTION            = 'alborsa_platform_migration_lock';
-	public const RELATIONSHIPS_TABLE    = 'alb_relationships';
-	public const MARKET_QUOTES_TABLE    = 'alb_market_quotes';
-	public const CONTACT_MESSAGES_TABLE = 'alb_contact_messages';
+	public const LATEST_VERSION           = 7;
+	public const VERSION_OPTION           = 'alborsa_platform_db_version';
+	public const LOCK_OPTION              = 'alborsa_platform_migration_lock';
+	public const RELATIONSHIPS_TABLE      = 'alb_relationships';
+	public const MARKET_QUOTES_TABLE      = 'alb_market_quotes';
+	public const CONTACT_MESSAGES_TABLE   = 'alb_contact_messages';
+	public const EDUCATION_PROGRESS_TABLE = 'alb_education_progress';
 
 	private const LOCK_TTL = 300;
 
@@ -168,6 +169,31 @@ final class MigrationRunner {
 			. "){$charset_collate_clause};";
 	}
 
+	/**
+	 * SQL statement for creating or updating the user education progress table.
+	 *
+	 * @param string $table_name Full table name including prefix.
+	 * @param string $charset_collate Optional charset collate clause from wpdb.
+	 * @return string dbDelta-compatible CREATE TABLE statement.
+	 */
+	public static function education_progress_table_schema( string $table_name, string $charset_collate = '' ): string {
+		$charset_collate_clause = '' !== $charset_collate ? ' ' . $charset_collate : '';
+
+		return "CREATE TABLE {$table_name} (\n"
+			. "  id bigint(20) unsigned NOT NULL auto_increment,\n"
+			. "  user_id bigint(20) unsigned NOT NULL,\n"
+			. "  lesson_id bigint(20) unsigned NOT NULL,\n"
+			. "  is_completed tinyint(1) unsigned NOT NULL default 0,\n"
+			. "  is_saved tinyint(1) unsigned NOT NULL default 0,\n"
+			. "  completed_at datetime NULL,\n"
+			. "  updated_at datetime NOT NULL,\n"
+			. "  PRIMARY KEY  (id),\n"
+			. "  UNIQUE KEY uq_user_lesson (user_id, lesson_id),\n"
+			. "  KEY ix_user_completed (user_id, is_completed),\n"
+			. "  KEY ix_user_saved (user_id, is_saved)\n"
+			. "){$charset_collate_clause};";
+	}
+
 	private function migrate_from( int $installed_version ): ?WP_Error {
 		for ( $version = $installed_version + 1; $version <= self::LATEST_VERSION; ++$version ) {
 			$migration_error = $this->migrate_to( $version );
@@ -207,6 +233,10 @@ final class MigrationRunner {
 			return $this->migrate_v6_contact_messages_table();
 		}
 
+		if ( 7 === $version ) {
+			return $this->migrate_v7_education_progress_table();
+		}
+
 		return null;
 	}
 
@@ -220,6 +250,10 @@ final class MigrationRunner {
 
 	private function migrate_v6_contact_messages_table(): ?WP_Error {
 		return $this->migrate_table( self::CONTACT_MESSAGES_TABLE, array( self::class, 'contact_messages_table_schema' ) );
+	}
+
+	private function migrate_v7_education_progress_table(): ?WP_Error {
+		return $this->migrate_table( self::EDUCATION_PROGRESS_TABLE, array( self::class, 'education_progress_table_schema' ) );
 	}
 
 	/**

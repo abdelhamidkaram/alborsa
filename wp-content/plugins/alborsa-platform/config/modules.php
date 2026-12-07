@@ -15,6 +15,7 @@ use Alborsa\Platform\Modules\Brokers\BrokersModule;
 use Alborsa\Platform\Modules\Contact\ContactModule;
 use Alborsa\Platform\Modules\Countries\CountriesModule;
 use Alborsa\Platform\Modules\Editorial\EditorialModule;
+use Alborsa\Platform\Modules\Education\EducationModule;
 use Alborsa\Platform\Modules\FinancialTools\FinancialToolsModule;
 use Alborsa\Platform\Modules\MarketData\MarketDataModule;
 use Alborsa\Platform\Modules\Seo\SeoIntegrationModule;
@@ -22,6 +23,7 @@ use Alborsa\Platform\Modules\Seo\SeoIntegrationModule;
 return array(
 	new FoundationModule(),
 	new EditorialModule(),
+	new EducationModule(),
 	new AssetsModule(),
 	new MarketDataModule(),
 	new BrokersModule(),

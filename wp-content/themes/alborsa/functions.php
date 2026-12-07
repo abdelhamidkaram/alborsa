@@ -23,6 +23,7 @@ require_once ALBORSA_THEME_PATH . '/inc/home-content.php';
 require_once ALBORSA_THEME_PATH . '/inc/content.php';
 require_once ALBORSA_THEME_PATH . '/inc/news-content.php';
 require_once ALBORSA_THEME_PATH . '/inc/analysis-content.php';
+require_once ALBORSA_THEME_PATH . '/inc/education-content.php';
 require_once ALBORSA_THEME_PATH . '/inc/patterns.php';
 require_once ALBORSA_THEME_PATH . '/inc/static-pages.php';
 

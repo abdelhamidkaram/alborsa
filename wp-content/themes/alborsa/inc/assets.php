@@ -181,12 +181,69 @@ function enqueue_assets(): void {
 		);
 	}
 
-	if ( is_singular( 'alb_country' ) || is_post_type_archive( 'alb_country' ) || is_page( 'adawat' ) || is_post_type_archive( 'alb_guide' ) ) {
+	if ( is_singular( 'alb_country' ) || is_post_type_archive( 'alb_country' ) || is_page( 'adawat' ) ) {
 		wp_enqueue_style(
 			'alborsa-theme-country',
 			ALBORSA_THEME_URL . '/assets/css/country.css',
 			array( 'alborsa-theme-mobile-system' ),
 			asset_version( '/assets/css/country.css' )
+		);
+	}
+
+	if ( is_post_type_archive( 'alb_guide' ) || is_singular( 'alb_guide' ) || is_tax( array( 'alb_guide_track', 'alb_guide_level' ) ) ) {
+		wp_enqueue_style(
+			'alborsa-theme-education',
+			ALBORSA_THEME_URL . '/assets/css/education.css',
+			array( 'alborsa-theme-mobile-system' ),
+			asset_version( '/assets/css/education.css' )
+		);
+
+		wp_enqueue_script(
+			'alborsa-theme-education',
+			ALBORSA_THEME_URL . '/assets/js/education.js',
+			array(),
+			asset_version( '/assets/js/education.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+
+		$is_logged_in = is_user_logged_in();
+		$current_uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '/taleem/';
+
+		wp_localize_script(
+			'alborsa-theme-education',
+			'alborsaEducation',
+			array(
+				'restBase'   => esc_url_raw( rest_url( 'alborsa/v1/education/progress' ) ),
+				'isLoggedIn' => $is_logged_in,
+				'nonce'      => $is_logged_in ? wp_create_nonce( 'wp_rest' ) : '',
+				'loginUrl'   => esc_url_raw( wp_login_url( home_url( $current_uri ) ) ),
+				'strings'    => array(
+					'startLesson'      => __( 'ابدأ من الدرس 1', 'alborsa' ),
+					'continuePrefix'   => __( 'تابع من الدرس', 'alborsa' ),
+					'reviewTrack'      => __( 'مراجعة المسار', 'alborsa' ),
+					'saveLesson'       => __( 'احفظ الدرس', 'alborsa' ),
+					'savedLesson'      => __( 'تم حفظ الدرس', 'alborsa' ),
+					'markComplete'     => __( 'أتممت هذا الدرس', 'alborsa' ),
+					'markedComplete'   => __( 'تم إتمام الدرس ✓', 'alborsa' ),
+					'showAllTerms'     => __( 'اعرض كل المصطلحات', 'alborsa' ),
+					'showLessTerms'    => __( 'اعرض أقل', 'alborsa' ),
+					'countPrefix'      => __( 'عرض', 'alborsa' ),
+					'countOf'          => __( 'من', 'alborsa' ),
+					'countSuffix'      => __( 'مصطلحاً', 'alborsa' ),
+					'shared'           => __( 'تمت مشاركة الدرس.', 'alborsa' ),
+					'copied'           => __( 'تم نسخ رابط الدرس.', 'alborsa' ),
+					'copyFailed'       => __( 'تعذر نسخ الرابط. انسخه من شريط العنوان.', 'alborsa' ),
+					'localSavedPrompt' => __( 'تقدمك محفوظ حالياً على هذا المتصفح. سجّل الدخول لحفظه في حسابك ومزامنته تلقائياً فور العودة.', 'alborsa' ),
+					'syncedSuccess'    => __( 'تمت مزامنة تقدمك وحفظه في حسابك بنجاح.', 'alborsa' ),
+					'syncPending'      => __( 'جارٍ حفظ تقدمك في حسابك…', 'alborsa' ),
+					'syncError'        => __( 'تم الحفظ على هذا المتصفح، وتعذرت المزامنة مع الحساب حالياً.', 'alborsa' ),
+					'lessonSavedMsg'   => __( 'تم حفظ الدرس في قائمتك.', 'alborsa' ),
+					'lessonRemovedMsg' => __( 'تمت إزالة الدرس من المحفوظات.', 'alborsa' ),
+				),
+			)
 		);
 	}
 

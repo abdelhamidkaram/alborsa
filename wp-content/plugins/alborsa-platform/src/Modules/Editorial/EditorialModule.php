@@ -25,8 +25,8 @@ final class EditorialModule implements Module {
 	}
 
 	public function initialize(): void {
-		$this->register_post_types();
 		$this->register_taxonomies();
+		$this->register_post_types();
 		$meta = new EditorialMeta();
 		$meta->register();
 		( new EditorialAdminMetaBox( $meta ) )->register();
@@ -79,13 +79,13 @@ final class EditorialModule implements Module {
 		register_taxonomy(
 			self::GUIDE_LEVEL_TAXONOMY,
 			array( self::GUIDE_POST_TYPE ),
-			$this->taxonomy_arguments( $this->guide_level_labels() )
+			$this->public_taxonomy_arguments( 'taleem/level', self::GUIDE_LEVEL_TAXONOMY, $this->guide_level_labels() )
 		);
 
 		register_taxonomy(
 			self::GUIDE_TRACK_TAXONOMY,
 			array( self::GUIDE_POST_TYPE ),
-			$this->taxonomy_arguments( $this->guide_track_labels() )
+			$this->public_taxonomy_arguments( 'taleem/track', self::GUIDE_TRACK_TAXONOMY, $this->guide_track_labels() )
 		);
 	}
 
@@ -129,6 +129,33 @@ final class EditorialModule implements Module {
 			'hierarchical'       => true,
 			'query_var'          => false,
 			'rewrite'            => false,
+		);
+	}
+
+	/**
+	 * Public taxonomy archive arguments for Education tracks and levels.
+	 *
+	 * @param string                $rewrite_slug Rewrite slug prefix.
+	 * @param string                $query_var    Query variable name.
+	 * @param array<string, string> $labels       Taxonomy labels.
+	 * @return array<string, mixed>
+	 */
+	private function public_taxonomy_arguments( string $rewrite_slug, string $query_var, array $labels ): array {
+		return array(
+			'labels'             => $labels,
+			'public'             => true,
+			'publicly_queryable' => true,
+			'show_ui'            => true,
+			'show_in_rest'       => true,
+			'show_admin_column'  => true,
+			'show_in_nav_menus'  => true,
+			'hierarchical'       => true,
+			'query_var'          => $query_var,
+			'rewrite'            => array(
+				'slug'         => $rewrite_slug,
+				'with_front'   => false,
+				'hierarchical' => false,
+			),
 		);
 	}
 

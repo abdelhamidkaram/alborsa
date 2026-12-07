@@ -121,9 +121,17 @@ final class EditorialModuleTest extends UnitTestCase {
 			$registered_taxonomies[ EditorialModule::GUIDE_TRACK_TAXONOMY ]['object_types']
 		);
 
-		foreach ( $registered_taxonomies as $registration ) {
-			$this->assert_taxonomy_arguments( $registration['arguments'] );
-		}
+		$this->assert_taxonomy_arguments( $registered_taxonomies[ EditorialModule::TOPIC_TAXONOMY ]['arguments'] );
+		$this->assert_public_taxonomy_arguments(
+			'taleem/level',
+			EditorialModule::GUIDE_LEVEL_TAXONOMY,
+			$registered_taxonomies[ EditorialModule::GUIDE_LEVEL_TAXONOMY ]['arguments']
+		);
+		$this->assert_public_taxonomy_arguments(
+			'taleem/track',
+			EditorialModule::GUIDE_TRACK_TAXONOMY,
+			$registered_taxonomies[ EditorialModule::GUIDE_TRACK_TAXONOMY ]['arguments']
+		);
 	}
 
 	/**
@@ -162,6 +170,30 @@ final class EditorialModuleTest extends UnitTestCase {
 		self::assertTrue( $arguments['hierarchical'] );
 		self::assertFalse( $arguments['query_var'] );
 		self::assertFalse( $arguments['rewrite'] );
+		self::assertSame( self::TAXONOMY_LABEL_KEYS, array_keys( $arguments['labels'] ) );
+		self::assertNotContains( '', $arguments['labels'] );
+	}
+
+	/**
+	 * @param array<string, mixed> $arguments Registered public taxonomy arguments.
+	 */
+	private function assert_public_taxonomy_arguments( string $rewrite_slug, string $query_var, array $arguments ): void {
+		self::assertTrue( $arguments['public'] );
+		self::assertTrue( $arguments['publicly_queryable'] );
+		self::assertTrue( $arguments['show_ui'] );
+		self::assertTrue( $arguments['show_in_rest'] );
+		self::assertTrue( $arguments['show_admin_column'] );
+		self::assertTrue( $arguments['show_in_nav_menus'] );
+		self::assertTrue( $arguments['hierarchical'] );
+		self::assertSame( $query_var, $arguments['query_var'] );
+		self::assertSame(
+			array(
+				'slug'         => $rewrite_slug,
+				'with_front'   => false,
+				'hierarchical' => false,
+			),
+			$arguments['rewrite']
+		);
 		self::assertSame( self::TAXONOMY_LABEL_KEYS, array_keys( $arguments['labels'] ) );
 		self::assertNotContains( '', $arguments['labels'] );
 	}

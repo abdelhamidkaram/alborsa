@@ -70,6 +70,22 @@ final class MigrationRunnerTest extends UnitTestCase {
 		self::assertStringNotContainsString( 'FOREIGN KEY', $sql );
 	}
 
+	public function test_education_progress_schema_contains_expected_columns_and_keys(): void {
+		$sql = MigrationRunner::education_progress_table_schema(
+			'wp_alb_education_progress',
+			'DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+		);
+
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_education_progress', $sql );
+		self::assertStringContainsString( 'user_id bigint(20) unsigned NOT NULL', $sql );
+		self::assertStringContainsString( 'lesson_id bigint(20) unsigned NOT NULL', $sql );
+		self::assertStringContainsString( 'is_completed tinyint(1) unsigned NOT NULL default 0', $sql );
+		self::assertStringContainsString( 'is_saved tinyint(1) unsigned NOT NULL default 0', $sql );
+		self::assertStringContainsString( 'UNIQUE KEY uq_user_lesson (user_id, lesson_id)', $sql );
+		self::assertStringContainsString( 'KEY ix_user_completed (user_id, is_completed)', $sql );
+		self::assertStringNotContainsString( 'FOREIGN KEY', $sql );
+	}
+
 	public function test_repeat_run_stores_both_migrations_once_and_is_idempotent(): void {
 		$options        = array();
 		$version_writes = 0;
@@ -77,13 +93,17 @@ final class MigrationRunnerTest extends UnitTestCase {
 
 		Functions\when( 'dbDelta' )->justReturn( array() );
 
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_relationships', 'wp_alb_market_quotes', 'wp_alb_contact_messages' ) ) );
+		$this->set_wpdb_for_test(
+			$this->create_stub_wpdb(
+				array( 'wp_alb_relationships', 'wp_alb_market_quotes', 'wp_alb_contact_messages', 'wp_alb_education_progress' )
+			)
+		);
 		$runner = new MigrationRunner( new RoleCapabilities( array() ) );
 
 		self::assertNull( $runner->run() );
 		self::assertNull( $runner->run() );
 		self::assertSame( MigrationRunner::LATEST_VERSION, $options[ MigrationRunner::VERSION_OPTION ] );
-		self::assertSame( 6, $version_writes );
+		self::assertSame( 7, $version_writes );
 		self::assertArrayNotHasKey( MigrationRunner::LOCK_OPTION, $options );
 	}
 
@@ -100,16 +120,21 @@ final class MigrationRunnerTest extends UnitTestCase {
 			}
 		);
 
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_relationships', 'wp_alb_market_quotes', 'wp_alb_contact_messages' ) ) );
+		$this->set_wpdb_for_test(
+			$this->create_stub_wpdb(
+				array( 'wp_alb_relationships', 'wp_alb_market_quotes', 'wp_alb_contact_messages', 'wp_alb_education_progress' )
+			)
+		);
 		$runner = new MigrationRunner( new RoleCapabilities( array() ) );
 
 		self::assertNull( $runner->run() );
-		self::assertCount( 3, $executed_sql );
+		self::assertCount( 4, $executed_sql );
 		self::assertStringContainsString( 'CREATE TABLE wp_alb_relationships', $executed_sql[0] );
 		self::assertStringContainsString( 'CREATE TABLE wp_alb_market_quotes', $executed_sql[1] );
 		self::assertStringContainsString( 'CREATE TABLE wp_alb_contact_messages', $executed_sql[2] );
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_education_progress', $executed_sql[3] );
 		self::assertSame( MigrationRunner::LATEST_VERSION, $options[ MigrationRunner::VERSION_OPTION ] );
-		self::assertSame( 5, $version_writes );
+		self::assertSame( 6, $version_writes );
 	}
 
 	public function test_run_from_v2_installs_updated_role_capabilities(): void {
@@ -128,7 +153,9 @@ final class MigrationRunnerTest extends UnitTestCase {
 
 		Functions\when( 'get_role' )->justReturn( $editor_role );
 		Functions\when( 'dbDelta' )->justReturn( array() );
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_market_quotes', 'wp_alb_contact_messages' ) ) );
+		$this->set_wpdb_for_test(
+			$this->create_stub_wpdb( array( 'wp_alb_market_quotes', 'wp_alb_contact_messages', 'wp_alb_education_progress' ) )
+		);
 		$runner = new MigrationRunner(
 			new RoleCapabilities(
 				array( 'editor' => array( RoleCapabilities::EDIT_CONTENT ) )
@@ -138,7 +165,7 @@ final class MigrationRunnerTest extends UnitTestCase {
 		self::assertNull( $runner->run() );
 		self::assertContains( RoleCapabilities::EDIT_CONTENT, $editor_role->capabilities );
 		self::assertSame( MigrationRunner::LATEST_VERSION, $options[ MigrationRunner::VERSION_OPTION ] );
-		self::assertSame( 4, $version_writes );
+		self::assertSame( 5, $version_writes );
 	}
 
 	public function test_run_from_v3_creates_market_quotes_table(): void {
@@ -153,15 +180,18 @@ final class MigrationRunnerTest extends UnitTestCase {
 				return array();
 			}
 		);
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_market_quotes', 'wp_alb_contact_messages' ) ) );
+		$this->set_wpdb_for_test(
+			$this->create_stub_wpdb( array( 'wp_alb_market_quotes', 'wp_alb_contact_messages', 'wp_alb_education_progress' ) )
+		);
 
 		$migration_error = ( new MigrationRunner( new RoleCapabilities( array() ) ) )->run();
 
 		self::assertNull( $migration_error );
 		self::assertStringContainsString( 'CREATE TABLE wp_alb_market_quotes', $executed_sql[0] );
 		self::assertStringContainsString( 'CREATE TABLE wp_alb_contact_messages', $executed_sql[1] );
-		self::assertSame( 6, $options[ MigrationRunner::VERSION_OPTION ] );
-		self::assertSame( 3, $version_writes );
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_education_progress', $executed_sql[2] );
+		self::assertSame( 7, $options[ MigrationRunner::VERSION_OPTION ] );
+		self::assertSame( 4, $version_writes );
 	}
 
 	public function test_run_from_v4_installs_alb_content_capabilities(): void {
@@ -180,7 +210,7 @@ final class MigrationRunnerTest extends UnitTestCase {
 
 		Functions\when( 'get_role' )->justReturn( $admin_role );
 		Functions\when( 'dbDelta' )->justReturn( array() );
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( 'wp_alb_contact_messages' ) );
+		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_contact_messages', 'wp_alb_education_progress' ) ) );
 		$runner = new MigrationRunner(
 			new RoleCapabilities(
 				array( 'administrator' => array( RoleCapabilities::EDIT_CONTENT ) )
@@ -189,12 +219,35 @@ final class MigrationRunnerTest extends UnitTestCase {
 
 		self::assertNull( $runner->run() );
 		self::assertSame( array( 'edit_alb_contents' ), $admin_role->capabilities );
-		self::assertSame( 6, $options[ MigrationRunner::VERSION_OPTION ] );
-		self::assertSame( 2, $version_writes );
+		self::assertSame( 7, $options[ MigrationRunner::VERSION_OPTION ] );
+		self::assertSame( 3, $version_writes );
 	}
 
 	public function test_run_from_v5_creates_contact_messages_table(): void {
 		$options        = array( MigrationRunner::VERSION_OPTION => 5 );
+		$version_writes = 0;
+		$this->mock_options( $options, $version_writes );
+
+		$executed_sql = array();
+		Functions\when( 'dbDelta' )->alias(
+			static function ( string $sql ) use ( &$executed_sql ): array {
+				$executed_sql[] = $sql;
+				return array();
+			}
+		);
+		$this->set_wpdb_for_test( $this->create_stub_wpdb( array( 'wp_alb_contact_messages', 'wp_alb_education_progress' ) ) );
+
+		$migration_error = ( new MigrationRunner( new RoleCapabilities( array() ) ) )->run();
+
+		self::assertNull( $migration_error );
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_contact_messages', $executed_sql[0] );
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_education_progress', $executed_sql[1] );
+		self::assertSame( 7, $options[ MigrationRunner::VERSION_OPTION ] );
+		self::assertSame( 2, $version_writes );
+	}
+
+	public function test_run_from_v6_creates_education_progress_table(): void {
+		$options        = array( MigrationRunner::VERSION_OPTION => 6 );
 		$version_writes = 0;
 		$this->mock_options( $options, $version_writes );
 
@@ -205,13 +258,13 @@ final class MigrationRunnerTest extends UnitTestCase {
 				return array();
 			}
 		);
-		$this->set_wpdb_for_test( $this->create_stub_wpdb( 'wp_alb_contact_messages' ) );
+		$this->set_wpdb_for_test( $this->create_stub_wpdb( 'wp_alb_education_progress' ) );
 
 		$migration_error = ( new MigrationRunner( new RoleCapabilities( array() ) ) )->run();
 
 		self::assertNull( $migration_error );
-		self::assertStringContainsString( 'CREATE TABLE wp_alb_contact_messages', $executed_sql );
-		self::assertSame( 6, $options[ MigrationRunner::VERSION_OPTION ] );
+		self::assertStringContainsString( 'CREATE TABLE wp_alb_education_progress', $executed_sql );
+		self::assertSame( 7, $options[ MigrationRunner::VERSION_OPTION ] );
 		self::assertSame( 1, $version_writes );
 	}
 

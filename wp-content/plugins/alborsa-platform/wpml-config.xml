@@ -30,10 +30,24 @@
 		<custom-field action="translate">alb_analysis_assets_note</custom-field>
 		<custom-field action="translate">alb_analysis_author_bio</custom-field>
 		<custom-field action="translate">alb_analysis_faqs</custom-field>
+		<custom-field action="copy">alb_glossary_en_term</custom-field>
+		<custom-field action="translate">alb_glossary_letter</custom-field>
+		<custom-field action="copy">alb_guide_order</custom-field>
+		<custom-field action="copy">alb_guide_read_minutes</custom-field>
+		<custom-field action="translate">alb_guide_summary</custom-field>
+		<custom-field action="translate">alb_guide_outcomes</custom-field>
+		<custom-field action="translate">alb_guide_example</custom-field>
+		<custom-field action="copy">alb_guide_glossary_ids</custom-field>
+		<custom-field action="copy">alb_guide_video_url</custom-field>
+		<custom-field action="translate">alb_guide_video_title</custom-field>
+		<custom-field action="copy">alb_guide_video_duration</custom-field>
+		<custom-field action="copy">alb_guide_video_minutes</custom-field>
+		<custom-field action="translate">alb_guide_video_caption</custom-field>
 	</custom-fields>
 	<custom-types>
 		<custom-type translate="1">alb_analysis</custom-type>
 		<custom-type translate="1">alb_guide</custom-type>
+		<custom-type translate="1">alb_glossary</custom-type>
 		<custom-type translate="1">alb_asset</custom-type>
 		<custom-type translate="1">alb_broker</custom-type>
 		<custom-type translate="1">alb_country</custom-type>

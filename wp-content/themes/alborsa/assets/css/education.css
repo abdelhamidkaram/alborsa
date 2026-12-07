@@ -1,0 +1,1691 @@
+/*
+ * Education section (/taleem/, /taleem/track/{slug}/, /taleem/level/{slug}/, /taleem/{slug}/).
+ * Built on tokens.css for Light («حبر وورق») and Dark («شاشة الليل») modes, desktop + mobile RTL.
+ */
+
+.alb-edu-page {
+	background: var(--color-page);
+	padding-block-end: clamp(3rem, 6vw, 4.5rem);
+}
+
+.alb-edu-shell {
+	max-width: 78rem;
+}
+
+.alb-edu-shell--track {
+	max-width: 60rem;
+}
+
+/* Breadcrumbs */
+
+.alb-edu-breadcrumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem;
+	padding-block: 1.5rem 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-edu-breadcrumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.alb-edu-breadcrumbs a:hover {
+	color: var(--color-accent);
+	text-decoration: underline;
+}
+
+.alb-edu-breadcrumbs [aria-current="page"] {
+	color: var(--color-text-body);
+	font-weight: var(--font-weight-semibold);
+}
+
+.alb-edu-preview-note {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 1rem 0 0;
+	padding: 0.35rem 0.7rem;
+	border: 1px dashed var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* Shared Buttons */
+
+.alb-edu-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	min-height: 2.75rem;
+	padding-inline: 1.25rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius-field);
+	font-family: inherit;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-bold);
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.alb-edu-btn--sm {
+	min-height: 2.25rem;
+	padding-inline: 0.95rem;
+	font-size: var(--font-size-small);
+}
+
+.alb-edu-btn--primary {
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+}
+
+.alb-edu-btn--primary:hover {
+	opacity: 0.92;
+}
+
+.alb-edu-btn--outline {
+	border-color: var(--color-rule);
+	background: var(--color-panel);
+	color: var(--color-text);
+}
+
+.alb-edu-btn--outline:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+}
+
+.alb-edu-btn--light {
+	background: #ffffff;
+	color: #15181c;
+}
+
+.alb-edu-btn--light:hover {
+	background: #f2efe9;
+}
+
+.alb-edu-btn--dark-outline {
+	border-color: var(--color-data-rule);
+	background: transparent;
+	color: var(--color-data-text);
+}
+
+.alb-edu-btn--dark-outline:hover {
+	border-color: var(--color-data-text);
+}
+
+.alb-edu-btn[aria-pressed="true"].alb-edu-btn--primary {
+	background: var(--color-up);
+	color: #ffffff;
+}
+
+.alb-edu-btn[aria-pressed="true"].alb-edu-btn--light {
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+}
+
+.alb-edu-chevron {
+	display: inline-block;
+	font-size: 1.05em;
+	line-height: 1;
+	color: var(--color-text-muted);
+}
+
+/* 3-bar level indicator */
+
+.alb-edu-bars {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 0.875rem;
+	flex: none;
+}
+
+.alb-edu-bars--lg {
+	height: 1.125rem;
+	gap: 3px;
+}
+
+.alb-edu-bars__b {
+	width: 3px;
+	border-radius: 1px;
+	background: color-mix(in srgb, var(--color-text-muted) 32%, transparent);
+}
+
+.alb-edu-bars__b--1 {
+	height: 40%;
+}
+
+.alb-edu-bars__b--2 {
+	height: 70%;
+}
+
+.alb-edu-bars__b--3 {
+	height: 100%;
+}
+
+.alb-edu-bars__b.is-active {
+	background: var(--color-accent);
+}
+
+.alb-edu-bars--on-dark .alb-edu-bars__b {
+	background: rgba(255, 255, 255, 0.24);
+}
+
+.alb-edu-bars--on-dark .alb-edu-bars__b.is-active {
+	background: #ffffff;
+}
+
+/* Ruler Tick Divider (matches Figma section dividers) */
+
+.alb-edu-ruler {
+	height: 12px;
+	margin-block: 0.75rem 1.35rem;
+	background-image:
+		repeating-linear-gradient(
+			to left,
+			var(--color-rule) 0 1px,
+			transparent 1px 16px
+		),
+		repeating-linear-gradient(
+			to left,
+			color-mix(in srgb, var(--color-text-muted) 45%, transparent) 0 1px,
+			transparent 1px 80px
+		);
+	background-size: 100% 7px, 100% 12px;
+	background-position: bottom right, bottom right;
+	background-repeat: no-repeat;
+}
+
+/* Section Headers */
+
+.alb-edu-section {
+	margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.alb-edu-section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.alb-edu-section-head--compact {
+	display: block;
+	margin-block-end: 1rem;
+}
+
+.alb-edu-section-head__title {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.3;
+}
+
+.alb-edu-section-head__count,
+.alb-edu-section-head__sub {
+	margin: 0.25rem 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* ==========================================================================
+   1. EDUCATION HUB (/taleem/)
+   ========================================================================== */
+
+.alb-edu-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	padding-block: clamp(1.5rem, 3vw, 2.5rem) 0.5rem;
+}
+
+.alb-edu-hero__title {
+	margin: 0;
+	color: var(--color-text);
+	font-size: var(--font-size-hero);
+	font-weight: var(--font-weight-black);
+	line-height: 1.2;
+}
+
+.alb-edu-hero__desc {
+	max-width: 30rem;
+	margin: 0.85rem 0 1.5rem;
+	color: var(--color-text-body);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+.alb-edu-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+/* Dark Learning Paths Card */
+
+.alb-edu-tracks-panel {
+	padding: 1.25rem 1.5rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+}
+
+.alb-edu-tracks-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block-end: 0.85rem;
+	border-block-end: 1px solid var(--color-data-rule);
+}
+
+.alb-edu-tracks-panel__head h2 {
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	color: var(--color-data-text);
+}
+
+.alb-edu-tracks-panel__head span {
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-paths-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.alb-edu-paths-list li + li {
+	border-block-start: 1px solid var(--color-data-rule);
+}
+
+.alb-edu-path-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 1rem;
+	color: inherit;
+	text-decoration: none;
+	transition: opacity 140ms ease;
+}
+
+.alb-edu-path-row:hover {
+	opacity: 0.86;
+}
+
+.alb-edu-path-row__lead {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	min-width: 0;
+}
+
+.alb-edu-path-row__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+
+.alb-edu-path-row__text strong {
+	font-size: 1.0625rem;
+	font-weight: var(--font-weight-extrabold);
+	color: var(--color-data-text);
+}
+
+.alb-edu-path-row__text span {
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+	line-height: 1.5;
+}
+
+.alb-edu-path-row__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	flex: none;
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+	white-space: nowrap;
+}
+
+.alb-edu-path-row__meta .alb-edu-chevron {
+	color: var(--color-data-muted);
+}
+
+/* Topics Grid (5 cards on desktop) */
+
+.alb-edu-topics-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.9rem;
+}
+
+.alb-edu-topic-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1.15rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text);
+	text-decoration: none;
+	transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.alb-edu-topic-card:hover {
+	border-color: var(--color-accent);
+	transform: translateY(-2px);
+}
+
+.alb-edu-topic-card__icon {
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-block-end: 0.9rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	color: var(--color-accent);
+	background: var(--color-accent-soft);
+}
+
+.alb-edu-topic-card__title {
+	margin: 0 0 0.45rem;
+	font-size: 1rem;
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1.35;
+}
+
+.alb-edu-topic-card__desc {
+	margin: 0 0 1.1rem;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	line-height: 1.6;
+	flex: 1;
+}
+
+.alb-edu-topic-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block-start: 0.65rem;
+	border-block-start: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+	font-size: var(--font-size-small);
+	color: var(--color-text-muted);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* Glossary Section */
+
+.alb-edu-glossary-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+	padding-block-end: 1.15rem;
+	border-block-end: 2px solid var(--color-text);
+}
+
+.alb-edu-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 1 1 15rem;
+	max-width: 21rem;
+}
+
+.alb-edu-search__icon {
+	position: absolute;
+	inset-inline-start: 0.8rem;
+	color: var(--color-text-muted);
+	pointer-events: none;
+}
+
+.alb-edu-search__input {
+	width: 100%;
+	height: 2.5rem;
+	padding-inline: 2.35rem 0.85rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text);
+	font-family: inherit;
+	font-size: var(--font-size-label);
+}
+
+.alb-edu-search__input:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.alb-edu-letters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.alb-edu-letter {
+	min-width: 2.15rem;
+	height: 2.25rem;
+	padding-inline: 0.6rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text);
+	font-family: inherit;
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	cursor: pointer;
+	transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.alb-edu-letter:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+}
+
+.alb-edu-letter.is-active {
+	border-color: var(--color-text);
+	background: var(--color-text);
+	color: var(--color-page);
+}
+
+.alb-edu-glossary-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 2rem;
+}
+
+.alb-edu-glossary-item {
+	padding-block: 1.05rem;
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-edu-glossary-item__head {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-block-end: 0.3rem;
+}
+
+.alb-edu-glossary-item__head h3 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-glossary-item__en {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-semibold);
+}
+
+.alb-edu-glossary-item__def {
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.65;
+}
+
+.alb-edu-glossary-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-block-start: 1.15rem;
+}
+
+.alb-edu-glossary-foot__count {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* Videos Grid */
+
+.alb-edu-videos-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.1rem;
+}
+
+.alb-edu-video-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.alb-edu-video-thumb {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	padding: 0;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	overflow: hidden;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.alb-edu-video-thumb__img,
+.alb-edu-video-box__img,
+.alb-edu-video-art {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.alb-edu-play-btn {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	transform: translate(-50%, -50%);
+	display: inline-grid;
+	place-items: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	border: 0;
+	border-radius: 50%;
+	background: #ffffff;
+	color: #15181c;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+	cursor: pointer;
+	transition: transform 140ms ease;
+}
+
+.alb-edu-play-btn--sm {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+.alb-edu-video-thumb:hover .alb-edu-play-btn,
+.alb-edu-video-box:hover .alb-edu-play-btn {
+	transform: translate(-50%, -50%) scale(1.06);
+}
+
+.alb-edu-video-duration {
+	position: absolute;
+	inset-block-end: 0.5rem;
+	inset-inline-end: 0.5rem;
+	padding: 0.15rem 0.45rem;
+	border-radius: 3px;
+	background: rgba(13, 15, 18, 0.85);
+	color: #ffffff;
+	font-size: 0.72rem;
+	font-weight: var(--font-weight-bold);
+	line-height: 1.3;
+}
+
+.alb-edu-video-card__title {
+	margin: 0.75rem 0 0.2rem;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1.45;
+}
+
+.alb-edu-video-card__title a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.alb-edu-video-card__title a:hover {
+	color: var(--color-accent);
+}
+
+.alb-edu-video-card__track {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-edu-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	margin-block-start: 1.75rem;
+}
+
+.alb-edu-page-btn {
+	min-width: 2.25rem;
+	height: 2.25rem;
+	padding-inline: 0.5rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text);
+	font-family: inherit;
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	cursor: pointer;
+}
+
+.alb-edu-page-btn.is-active {
+	border-color: var(--color-text);
+	background: var(--color-text);
+	color: var(--color-page);
+}
+
+.alb-edu-page-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* Video Modal Dialog */
+
+.alb-edu-video-dialog {
+	width: min(50rem, 94vw);
+	padding: 0;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-modal);
+	background: var(--color-panel);
+	color: var(--color-text);
+	box-shadow: var(--shadow-floating);
+}
+
+.alb-edu-video-dialog::backdrop {
+	background: rgba(13, 15, 18, 0.72);
+}
+
+.alb-edu-video-dialog__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.9rem 1.25rem;
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-edu-video-dialog__head h3 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-video-dialog__close {
+	width: 2rem;
+	height: 2rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: transparent;
+	color: var(--color-text);
+	cursor: pointer;
+}
+
+.alb-edu-video-dialog__frame {
+	aspect-ratio: 16 / 9;
+	background: #0d0f12;
+}
+
+.alb-edu-video-dialog__frame iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+.alb-edu-video-dialog__foot {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0.85rem 1.25rem;
+	border-block-start: 1px solid var(--color-rule);
+}
+
+/* ==========================================================================
+   2. TRACK / LEVEL ARCHIVE (/taleem/track/{slug}/)
+   ========================================================================== */
+
+.alb-edu-track-head {
+	padding-block: 1.25rem 1.5rem;
+}
+
+.alb-edu-track-head__title {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.25;
+}
+
+.alb-edu-track-head__desc {
+	margin: 0.65rem 0 0;
+	color: var(--color-text-body);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+/* Dark Progress Card */
+
+.alb-edu-progress-card {
+	padding: 1.4rem 1.6rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	margin-block-end: 2rem;
+}
+
+.alb-edu-progress-card__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+}
+
+.alb-edu-progress-card__label {
+	display: block;
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+	margin-block-end: 0.25rem;
+}
+
+.alb-edu-progress-card__count {
+	display: flex;
+	align-items: baseline;
+	gap: 0.55rem;
+}
+
+.alb-edu-progress-card__count strong {
+	font-size: 1.875rem;
+	font-weight: var(--font-weight-black);
+	line-height: 1.1;
+}
+
+.alb-edu-progress-card__count span {
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-progress-card__cta .alb-edu-btn {
+	min-width: 15rem;
+}
+
+.alb-edu-progress-bar {
+	height: 5px;
+	margin-block: 1.15rem 1rem;
+	border-radius: var(--radius-pill);
+	background: rgba(255, 255, 255, 0.16);
+	overflow: hidden;
+}
+
+.alb-edu-progress-bar__fill {
+	display: block;
+	height: 100%;
+	background: #ffffff;
+	border-radius: var(--radius-pill);
+	transition: width 220ms ease;
+}
+
+.alb-edu-progress-card__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.75rem 1rem;
+}
+
+.alb-edu-progress-status {
+	margin: 0;
+	font-size: var(--font-size-small);
+	color: var(--color-data-up);
+}
+
+.alb-edu-sync-panel {
+	margin-block-start: 1rem;
+	padding: 1rem 1.15rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.alb-edu-sync-panel__text {
+	margin: 0 0 0.85rem;
+	font-size: var(--font-size-label);
+	color: var(--color-data-muted);
+	line-height: 1.65;
+}
+
+.alb-edu-sync-panel__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+/* Stages & Vertical Numbered Stepper */
+
+.alb-edu-stages {
+	display: flex;
+	flex-direction: column;
+	gap: 2.25rem;
+}
+
+.alb-edu-stage__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 1.25rem;
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	margin-block-end: 1.1rem;
+}
+
+.alb-edu-stage__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-stage__meta {
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+	white-space: nowrap;
+}
+
+.alb-edu-stepper {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.alb-edu-step {
+	position: relative;
+	display: grid;
+	grid-template-columns: 2.5rem minmax(0, 1fr);
+	gap: 0.9rem;
+	align-items: stretch;
+}
+
+.alb-edu-step__rail {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	padding-block-start: 1.15rem;
+}
+
+.alb-edu-step:not(:last-child) .alb-edu-step__rail::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 3.15rem;
+	inset-block-end: -2rem;
+	width: 1px;
+	background: var(--color-rule);
+}
+
+.alb-edu-step__node {
+	position: relative;
+	z-index: 1;
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border: 1.5px solid var(--color-rule);
+	border-radius: 50%;
+	background: var(--color-panel);
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-step__check {
+	display: none;
+}
+
+.alb-edu-step.is-completed .alb-edu-step__node {
+	border-color: var(--color-text);
+	background: var(--color-text);
+	color: var(--color-page);
+}
+
+.alb-edu-step.is-completed .alb-edu-step__num {
+	display: none;
+}
+
+.alb-edu-step.is-completed .alb-edu-step__check {
+	display: block;
+}
+
+.alb-edu-step.is-current .alb-edu-step__node {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+	box-shadow: 0 0 0 4px var(--color-focus-ring);
+}
+
+.alb-edu-step__card {
+	display: block;
+	padding: 1.1rem 1.25rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text);
+	text-decoration: none;
+	transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.alb-edu-step__card:hover {
+	border-color: var(--color-accent);
+}
+
+.alb-edu-step.is-current .alb-edu-step__card {
+	border: 1.5px solid var(--color-accent);
+	background: color-mix(in srgb, var(--color-accent) 4%, var(--color-panel));
+}
+
+.alb-edu-step__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.alb-edu-step__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	font-weight: var(--font-weight-extrabold);
+	line-height: 1.4;
+}
+
+.alb-edu-step__badge {
+	padding: 0.12rem 0.55rem;
+	border-radius: var(--radius-pill);
+	font-size: 0.72rem;
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-edu-step__badge--done {
+	background: color-mix(in srgb, var(--color-rule) 65%, var(--color-panel));
+	color: var(--color-text-muted);
+}
+
+.alb-edu-step__badge--current {
+	background: var(--color-accent-soft);
+	color: var(--color-accent);
+}
+
+.alb-edu-step__summary {
+	margin: 0.35rem 0 0.6rem;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-label);
+	line-height: 1.6;
+}
+
+.alb-edu-step__time {
+	display: inline-block;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-semibold);
+}
+
+/* ==========================================================================
+   3. SINGLE LESSON (/taleem/{slug}/)
+   ========================================================================== */
+
+.alb-edu-lesson-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 18.5rem;
+	align-items: start;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	padding-block: 1.25rem 2rem;
+	border-block-end: 1px solid var(--color-rule);
+}
+
+.alb-edu-lesson-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin-block-end: 0.75rem;
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+}
+
+.alb-edu-lesson-kicker__level {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--color-accent);
+}
+
+.alb-edu-lesson-kicker__sep {
+	color: var(--color-rule);
+}
+
+.alb-edu-lesson-kicker__track {
+	color: var(--color-accent);
+	text-decoration: underline;
+}
+
+.alb-edu-lesson-hero__title {
+	margin: 0;
+	color: var(--color-text);
+	font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.25;
+}
+
+.alb-edu-lesson-hero__dek {
+	max-width: 44rem;
+	margin: 0.9rem 0 1.25rem;
+	color: var(--color-text-body);
+	font-size: 1.0625rem;
+	line-height: 1.75;
+}
+
+.alb-edu-lesson-author {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem;
+	padding-block-start: 0.9rem;
+	border-block-start: 1px solid var(--color-rule);
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+.alb-edu-avatar {
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--color-rule) 72%, var(--color-panel));
+	color: var(--color-text);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-lesson-author__name {
+	color: var(--color-text);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-lesson-author__sep {
+	color: var(--color-rule);
+}
+
+/* Dark Stage Progress Card in Lesson Hero */
+
+.alb-edu-stage-card {
+	padding: 1.25rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+}
+
+.alb-edu-stage-card__label {
+	margin: 0 0 0.85rem;
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-stage-dots {
+	list-style: none;
+	margin: 0 0 0.95rem;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.alb-edu-stage-dot {
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border: 1.5px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	text-decoration: none;
+	transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.alb-edu-stage-dot__check {
+	display: none;
+}
+
+.alb-edu-stage-dot.is-current {
+	border-color: #ffffff;
+	background: transparent;
+	color: #ffffff;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.alb-edu-stage-dot.is-completed {
+	border-color: #ffffff;
+	background: #ffffff;
+	color: #15181c;
+}
+
+.alb-edu-stage-dot.is-completed .alb-edu-stage-dot__num {
+	display: none;
+}
+
+.alb-edu-stage-dot.is-completed .alb-edu-stage-dot__check {
+	display: block;
+}
+
+.alb-edu-stage-card__time {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 1rem;
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-stage-card__actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.alb-edu-stage-card__actions .alb-edu-btn {
+	min-height: 2.35rem;
+	padding-inline: 0.65rem;
+	font-size: var(--font-size-small);
+}
+
+.alb-edu-stage-card__feedback {
+	margin: 0.65rem 0 0;
+	font-size: var(--font-size-small);
+	color: var(--color-data-up);
+}
+
+/* 2-Column Lesson Body (Sticky TOC right + Reading Column left) */
+
+.alb-edu-lesson-layout {
+	display: grid;
+	grid-template-columns: 16.5rem minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(1.5rem, 3.5vw, 3rem);
+	padding-block-start: 2rem;
+}
+
+.alb-edu-toc {
+	position: sticky;
+	top: 5.5rem;
+}
+
+.alb-edu-toc__card {
+	padding: 1.15rem 1.1rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+}
+
+.alb-edu-toc__title {
+	margin: 0 0 0.75rem;
+	padding-block-end: 0.6rem;
+	border-block-end: 2px solid var(--color-accent);
+	color: var(--color-accent);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-toc__nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.alb-edu-toc__nav li + li {
+	border-block-start: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+}
+
+.alb-edu-toc__link {
+	display: block;
+	padding-block: 0.6rem;
+	color: var(--color-text-body);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-semibold);
+	text-decoration: none;
+	transition: color 140ms ease;
+}
+
+.alb-edu-toc__link:hover,
+.alb-edu-toc__link.is-active {
+	color: var(--color-accent);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-toc__all {
+	display: block;
+	margin-block-start: 0.75rem;
+	padding-block-start: 0.75rem;
+	border-block-start: 1px solid var(--color-rule);
+	color: var(--color-text);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+	text-decoration: none;
+}
+
+.alb-edu-toc__all:hover {
+	color: var(--color-accent);
+}
+
+/* Lesson Reading Content */
+
+.alb-edu-lesson-body {
+	max-width: 47rem;
+	min-width: 0;
+}
+
+.alb-edu-outcomes {
+	padding: 1.25rem 1.4rem;
+	margin-block-end: 2rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+}
+
+.alb-edu-outcomes__title {
+	margin: 0 0 0.8rem;
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-outcomes__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.alb-edu-outcomes__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.6;
+}
+
+.alb-edu-outcomes__check {
+	color: var(--color-up);
+	font-weight: var(--font-weight-black);
+	flex: none;
+}
+
+/* Prose + H2 Ruler Tick Divider */
+
+.alb-edu-prose {
+	color: var(--color-text-body);
+	font-size: 1.03125rem;
+	line-height: 1.85;
+}
+
+.alb-edu-prose p {
+	margin: 0 0 1.1rem;
+}
+
+.alb-edu-prose ul,
+.alb-edu-prose ol {
+	margin: 0 0 1.25rem;
+	padding-inline-start: 1.35rem;
+}
+
+.alb-edu-prose li {
+	margin-block-end: 0.5rem;
+}
+
+.alb-edu-prose .alb-edu-heading {
+	margin: 2.25rem 0 1.1rem;
+	padding-block-end: 1.05rem;
+	color: var(--color-text);
+	font-size: clamp(1.3125rem, 2vw, 1.5rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.35;
+	scroll-margin-top: 5.5rem;
+	background-image:
+		repeating-linear-gradient(
+			to left,
+			var(--color-rule) 0 1px,
+			transparent 1px 16px
+		),
+		repeating-linear-gradient(
+			to left,
+			color-mix(in srgb, var(--color-text-muted) 45%, transparent) 0 1px,
+			transparent 1px 80px
+		);
+	background-size: 100% 6px, 100% 10px;
+	background-position: bottom right, bottom right;
+	background-repeat: no-repeat;
+}
+
+.alb-edu-prose .alb-edu-heading:first-child {
+	margin-block-start: 0;
+}
+
+/* Numerical Example Dark Card */
+
+.alb-edu-example {
+	margin-block: 1.75rem 2rem;
+	padding: 1.5rem 1.65rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	color: var(--color-data-text);
+	scroll-margin-top: 5.5rem;
+}
+
+.alb-edu-example__eyebrow {
+	margin: 0 0 0.85rem;
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-bold);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-example__hero {
+	padding-block-end: 1.1rem;
+	border-block-end: 1px solid var(--color-data-rule);
+}
+
+.alb-edu-example__hero-label {
+	display: block;
+	font-size: var(--font-size-small);
+	color: var(--color-data-muted);
+	margin-block-end: 0.2rem;
+}
+
+.alb-edu-example__hero-figure {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.45rem 0.65rem;
+}
+
+.alb-edu-example__hero-val {
+	font-size: clamp(2rem, 4vw, 2.5rem);
+	font-weight: var(--font-weight-black);
+	line-height: 1.1;
+}
+
+.alb-edu-example__hero-unit {
+	font-size: var(--font-size-label);
+	color: var(--color-data-muted);
+}
+
+.alb-edu-example__delta {
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-example__delta--up {
+	color: var(--color-data-up);
+}
+
+.alb-edu-example__delta--down {
+	color: var(--color-data-down);
+}
+
+.alb-edu-example__delta--flat {
+	color: var(--color-data-muted);
+}
+
+.alb-edu-example__rows {
+	margin: 0;
+}
+
+.alb-edu-example__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.75rem;
+	border-block-end: 1px solid var(--color-data-rule);
+}
+
+.alb-edu-example__row dt {
+	color: var(--color-data-muted);
+	font-size: var(--font-size-label);
+}
+
+.alb-edu-example__row dd {
+	margin: 0;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.55rem;
+	font-size: var(--font-size-label);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-example__note {
+	margin: 0.9rem 0 0;
+	color: var(--color-data-muted);
+	font-size: var(--font-size-small);
+}
+
+/* Lesson Glossary 2x2 Cards */
+
+.alb-edu-lesson-section {
+	margin-block-start: 2.5rem;
+	scroll-margin-top: 5.5rem;
+}
+
+.alb-edu-lesson-glossary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.9rem;
+}
+
+.alb-edu-term-card {
+	padding: 1.05rem 1.15rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+}
+
+.alb-edu-term-card__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.6rem;
+	margin-block-end: 0.4rem;
+}
+
+.alb-edu-term-card__head h3 {
+	margin: 0;
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-term-card__en {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-semibold);
+}
+
+.alb-edu-term-card__def {
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-small);
+	line-height: 1.65;
+}
+
+/* Lesson Video Player */
+
+.alb-edu-video-box {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	margin-block-start: 0.9rem;
+	border: 1px solid var(--color-data-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-data-surface);
+	overflow: hidden;
+}
+
+.alb-edu-video-box iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+.alb-edu-video-caption {
+	margin: 0.65rem 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	line-height: 1.6;
+}
+
+/* Quiz Coming Soon Card */
+
+.alb-edu-quiz-soon {
+	padding: 1.35rem 1.5rem;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+}
+
+.alb-edu-quiz-soon__head {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-block-end: 0.5rem;
+}
+
+.alb-edu-soon-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.18rem 0.65rem;
+	border-radius: var(--radius-pill);
+	background: var(--color-accent-soft);
+	color: var(--color-accent);
+	font-size: var(--font-size-small);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.alb-edu-quiz-soon__copy {
+	margin: 0;
+	color: var(--color-text-body);
+	font-size: var(--font-size-label);
+	line-height: 1.7;
+}
+
+/* Complete Bar + Prev/Next Navigation */
+
+.alb-edu-complete-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.9rem;
+	margin-block-start: 2rem;
+	padding-block-start: 1.5rem;
+	border-block-start: 1px solid var(--color-rule);
+}
+
+.alb-edu-lesson-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.alb-edu-empty,
+.alb-edu-empty-inline {
+	padding: 1.5rem;
+	border: 1px dashed var(--color-rule);
+	border-radius: var(--radius-field);
+	background: var(--color-panel);
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+.alb-edu-disclaimer {
+	margin: 2.5rem 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+	text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 68rem) {
+	.alb-edu-topics-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.alb-edu-videos-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 56rem) {
+	.alb-edu-hero,
+	.alb-edu-lesson-hero,
+	.alb-edu-lesson-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.alb-edu-toc {
+		position: static;
+	}
+
+	.alb-edu-topics-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.alb-edu-glossary-grid,
+	.alb-edu-lesson-glossary {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 36rem) {
+	.alb-edu-topics-grid,
+	.alb-edu-videos-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.alb-edu-progress-card__cta,
+	.alb-edu-progress-card__cta .alb-edu-btn,
+	.alb-edu-progress-card__foot .alb-edu-btn,
+	.alb-edu-complete-bar .alb-edu-btn {
+		width: 100%;
+	}
+
+	.alb-edu-path-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.alb-edu-path-row__meta {
+		align-self: flex-end;
+	}
+}
